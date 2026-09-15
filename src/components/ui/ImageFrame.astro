@@ -6,6 +6,10 @@ interface Props {
   overlay?: boolean;
   caption?: string;
   class?: string;
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
 }
 
 const {
@@ -15,7 +19,26 @@ const {
   overlay = false,
   caption,
   class: className = '',
+  width,
+  height,
+  loading = 'lazy',
+  fetchpriority = 'auto',
 } = Astro.props;
+
+// Build responsive srcset for high-res images
+let srcset: string | undefined = undefined;
+let sizes: string | undefined = undefined;
+
+if (src.includes('2 home')) {
+  srcset = '/assets/images/2 home-640w.webp 640w, /assets/images/2 home-1024w.webp 1024w, /assets/images/2 home-1280w.webp 1280w, /assets/images/2 home.webp 1199w';
+  sizes = '(min-width: 1024px) 50vw, 100vw';
+} else if (src.includes('6 home')) {
+  srcset = '/assets/images/6 home-640w.webp 640w, /assets/images/6 home-1024w.webp 1024w, /assets/images/6 home-1280w.webp 1280w, /assets/images/6 home-1920w.webp 1920w, /assets/images/6 home.webp 2048w';
+  sizes = '100vw';
+} else if (src.includes('5 home')) {
+  srcset = '/assets/images/5 home-640w.webp 640w, /assets/images/5 home-1024w.webp 1024w, /assets/images/5 home-1280w.webp 1280w';
+  sizes = '(min-width: 1024px) 50vw, 100vw';
+}
 
 const aspectClasses: Record<string, string> = {
   '16-9': 'aspect-[16/9]',
@@ -32,9 +55,14 @@ const aspectClass = aspectClasses[aspectRatio] || 'aspect-[16/9]';
 <figure class={`relative overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] ${aspectClass} ${className}`}>
   <img
     src={src}
+    srcset={srcset}
+    sizes={sizes}
     alt={alt}
-    loading="lazy"
+    width={width}
+    height={height}
+    loading={loading}
     decoding="async"
+    fetchpriority={fetchpriority}
     class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
   />
   {overlay && <div class="absolute inset-0 bg-gradient-to-t from-[#120700]/60 via-transparent to-transparent pointer-events-none" />}

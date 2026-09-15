@@ -32,7 +32,7 @@ export const mediaData: MediaItem[] = [
     id: 'media-04',
     title: 'Broadcasting & Livestream Technology',
     category: 'Broadcasting',
-    poster: '/assets/images/98.jpg',
+    poster: '/assets/images/98.webp',
     summary: 'Discourse on broadcast infrastructure, multi-channel streaming, and live video engineering.',
   },
   {

@@ -22,7 +22,7 @@ export const eventsData: EventStory[] = [
     context: 'Comprehensive stage coverage engineered for institutional assemblies in Hargeisa. Hir Media provided stage lighting, live camera switching, and audio capture.',
     gallery: [
       '/assets/images/7h.webp',
-      '/assets/images/8h.jpg',
+      '/assets/images/8h.webp',
       '/assets/images/9h.webp',
       '/assets/images/10h.webp',
     ],
@@ -65,14 +65,14 @@ export const eventsData: EventStory[] = [
     title: 'Forum & Panel Discussion',
     category: 'Forum & Panel Coverage',
     location: 'Hargeisa, Somaliland',
-    coverImage: '/assets/images/28.jpg',
+    coverImage: '/assets/images/28.webp',
     summary: 'Multi-microphone sound capture, stage lighting, and documentary photography for forums.',
     context: 'Documentary visual coverage and multi-channel sound capture for stakeholder dialogues and panel forums.',
     gallery: [
-      '/assets/images/28.jpg',
+      '/assets/images/28.webp',
       '/assets/images/29.webp',
       '/assets/images/30.webp',
-      '/assets/images/31.webp',
+      '/assets/images/30.webp',
     ],
   },
   {

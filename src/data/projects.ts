@@ -37,7 +37,7 @@ export const projectsData: ProjectItem[] = [
     id: 'branding-identity-01',
     title: 'Visual Identity & Graphic Design',
     category: 'Branding',
-    image: '/assets/images/5 home.jpg',
+    image: '/assets/images/5 home.webp',
     aspect: '1-1',
     summary: 'Strategic visual branding, campaign design, and digital communications.',
   },
