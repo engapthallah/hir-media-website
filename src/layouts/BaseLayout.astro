@@ -1,0 +1,99 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/siteConfig';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: string;
+  robots?: string;
+}
+
+const {
+  title = `${siteConfig.name} | ${siteConfig.tagline}`,
+  description = siteConfig.description,
+  image = '/assets/logo/WHITE.png',
+  canonicalURL = Astro.url.href,
+  robots = 'index, follow',
+} = Astro.props;
+
+// Schema.org Organization JSON-LD
+const organizationSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.name,
+  url: Astro.site || 'https://hirmedia.com',
+  logo: new URL(siteConfig.logo.src, Astro.url.href).href,
+  description: siteConfig.description,
+  foundingDate: siteConfig.foundingYear.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Hargeisa',
+    addressCountry: 'Somaliland',
+  },
+  knowsAbout: [
+    'Cinematography',
+    'Documentary Production',
+    'Stage & Event Production',
+    'Broadcast Livestreaming',
+    'Photography',
+    'Strategic Branding',
+  ],
+});
+const isHomePage = Astro.url.pathname === '/';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/logo/WHITE.png" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.url.href).href} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(image, Astro.url.href).href} />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json" set:html={organizationSchema} />
+  </head>
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="sr-only">Skip to main content</a>
+
+    <!-- Fixed Header Shell -->
+    <Header />
+
+    <!-- Page Content Container -->
+    <main id="main-content" class={isHomePage ? '' : 'pt-[76px] lg:pt-[84px]'}>
+      <slot />
+    </main>
+
+    <!-- Footer Shell -->
+    <Footer />
+  </body>
+</html>

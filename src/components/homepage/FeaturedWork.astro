@@ -1,0 +1,45 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ImageFrame from '../ui/ImageFrame.astro';
+import Button from '../ui/Button.astro';
+import { projectsData } from '../../data/projects';
+
+const featuredProjects = projectsData.slice(0, 6);
+---
+
+<section id="featured-work" class="py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)]">
+  <Container size="default">
+    <SectionHeading
+      eyebrow="SELECTED PORTFOLIO"
+      title="FEATURED WORK MATRIX"
+      subtitle="Visual storytelling, cinematography, and stage production across Somaliland."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      {
+        featuredProjects.map((project) => (
+          <div class="card-editorial group">
+            <ImageFrame
+              src={project.image}
+              alt={project.title}
+              aspectRatio={project.aspect}
+              overlay={true}
+            />
+            <div class="card-content">
+              <span class="text-eyebrow text-[#AF4700]">{project.category}</span>
+              <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{project.title}</h3>
+              <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{project.summary}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 text-center">
+      <Button href="/work" variant="secondary" size="lg">
+        Explore Full Portfolio Matrix
+      </Button>
+    </div>
+  </Container>
+</section>

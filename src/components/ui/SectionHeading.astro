@@ -1,0 +1,21 @@
+---
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { eyebrow, title, subtitle, align = 'left', class: className = '' } = Astro.props;
+
+const alignmentClasses = align === 'center' ? 'text-center items-center mx-auto' : 'text-left items-start';
+---
+
+<div class={`flex flex-col gap-3 max-w-3xl ${alignmentClasses} ${className}`}>
+  {eyebrow && <SectionLabel text={eyebrow} />}
+  <h2 class="text-display-large">{title}</h2>
+  {subtitle && <p class="text-body-large text-taupe mt-1">{subtitle}</p>}
+</div>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import ImageFrame from '../components/ui/ImageFrame.astro';
+import Button from '../components/ui/Button.astro';
+import { mediaData } from '../data/media';
+import { siteConfig } from '../data/siteConfig';
+import { primaryCTA } from '../data/navigation';
+---
+
+<BaseLayout
+  title={`Hir Podcast & Media Suite | ${siteConfig.name}`}
+  description="Explore Hir Podcast video discourses, studio conversations, and creative media production dialogues."
+>
+  <!-- HERO BANNER -->
+  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <div class="max-w-3xl flex flex-col gap-6">
+        <SectionLabel text="STUDIO DISCOURSE" />
+        <h1 class="text-display-xl text-[#F5EBE6]">HIR PODCAST & MEDIA SUITE</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed">
+          In-house studio recordings and editorial conversations on media production, visual storytelling, and creative industry insights.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- FEATURED PODCAST DISCOURSE -->
+  <section class="py-24 bg-[#1C0B00]">
+    <Container size="default">
+      <SectionHeading
+        eyebrow="FEATURED DISCOURSE"
+        title="STUDIO CONVERSATION 01"
+        subtitle="Visual Storytelling & Cinema Production in Somaliland."
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-12">
+        <div class="lg:col-span-8">
+          <ImageFrame
+            src={mediaData[0].poster}
+            alt={mediaData[0].title}
+            aspectRatio="16-9"
+            overlay={true}
+            caption="Hir Media Studio Video Discourse"
+          />
+        </div>
+
+        <div class="lg:col-span-4 p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4">
+          <span class="text-eyebrow text-[#AF4700]">{mediaData[0].category}</span>
+          <h2 class="text-display-medium text-2xl text-[#F5EBE6]">{mediaData[0].title}</h2>
+          <p class="text-body-small text-[#B8A399] leading-relaxed">{mediaData[0].summary}</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- MEDIA DISCOURSE LIST -->
+  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <SectionHeading
+        eyebrow="MORE CONVERSATIONS"
+        title="DISCOURSE ARCHIVE"
+        subtitle="Curated media conversations and technical production dialogues."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+        {
+          mediaData.slice(1).map((item) => (
+            <div class="card-editorial group">
+              <ImageFrame
+                src={item.poster}
+                alt={item.title}
+                aspectRatio="16-9"
+                overlay={true}
+              />
+              <div class="card-content">
+                <span class="text-eyebrow text-[#AF4700]">{item.category}</span>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{item.title}</h3>
+                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{item.summary}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)] text-center">
+    <Container size="default">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6]">DISCUSS MEDIA PRODUCTION</h2>
+        <p class="text-body text-[#B8A399]">Collaborate with Hir Media for studio podcast production, audio recording, and video media.</p>
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

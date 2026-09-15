@@ -1,0 +1,49 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  id?: string;
+  'aria-label'?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  id,
+  'aria-label': ariaLabel,
+} = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-body font-semibold text-center rounded transition-all duration-200 cursor-pointer min-h-[44px] min-w-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AF4700]';
+
+const variantStyles = {
+  primary: 'bg-[#AF4700] text-[#F5EBE6] border border-[#AF4700] hover:bg-[#D96208] hover:border-[#D96208]',
+  secondary: 'bg-transparent text-[#F5EBE6] border border-[rgba(245,235,230,0.12)] hover:bg-[rgba(245,235,230,0.08)] hover:border-[#F5EBE6]',
+  ghost: 'bg-transparent text-[#B8A399] hover:text-[#F5EBE6] hover:bg-[rgba(245,235,230,0.05)]',
+};
+
+const sizeStyles = {
+  sm: 'px-4 py-2 text-xs uppercase tracking-wider',
+  md: 'px-6 py-3 text-sm',
+  lg: 'px-8 py-4 text-base uppercase tracking-wider font-bold',
+};
+
+const computedClasses = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={computedClasses} id={id} aria-label={ariaLabel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={computedClasses} id={id} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import ImageFrame from '../components/ui/ImageFrame.astro';
+import Button from '../components/ui/Button.astro';
+import { projectsData } from '../data/projects';
+import { siteConfig } from '../data/siteConfig';
+import { primaryCTA } from '../data/navigation';
+
+const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
+---
+
+<BaseLayout
+  title={`Portfolio Exhibition | ${siteConfig.name}`}
+  description="Explore Hir Media's visual portfolio matrix featuring cinematography, photography stills, stage production, and branding collateral."
+>
+  <!-- HERO BANNER -->
+  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <div class="max-w-3xl flex flex-col gap-6">
+        <SectionLabel text="VISUAL MATRIX" />
+        <h1 class="text-display-xl text-[#F5EBE6]">PORTFOLIO EXHIBITION</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed">
+          Curated visual storytelling, field cinematography stills, and stage production coverage from our media library.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- PORTFOLIO GALLERY MATRIX -->
+  <section class="py-24 bg-[#1C0B00]">
+    <Container size="default">
+      
+      <!-- Category Filter Pills (Secondary Navigation) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`px-5 py-2.5 rounded text-xs font-body font-bold uppercase tracking-wider transition-all cursor-pointer min-h-[44px] ${
+                idx === 0
+                  ? 'bg-[#AF4700] text-[#F5EBE6]'
+                  : 'bg-transparent text-[#B8A399] border border-[rgba(245,235,230,0.12)] hover:text-[#F5EBE6] hover:bg-white/5'
+              }`}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {
+          projectsData.map((project) => (
+            <div class="card-editorial group">
+              <ImageFrame
+                src={project.image}
+                alt={project.title}
+                aspectRatio={project.aspect}
+                overlay={true}
+              />
+              <div class="card-content">
+                <span class="text-eyebrow text-[#AF4700]">{project.category}</span>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{project.title}</h3>
+                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{project.summary}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+    </Container>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center">
+    <Container size="default">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6]">DISCUSS YOUR PROJECT</h2>
+        <p class="text-body text-[#B8A399]">Partner with our team for cinematography, photography, or stage coverage.</p>
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+
+const servicePillars = [
+  {
+    number: '01',
+    title: 'Cinematography & Film',
+    description: 'Documentary production, field camera rigging, anamorphic lens work, and post-production color grading.',
+    link: '/services',
+  },
+  {
+    number: '02',
+    title: 'Stage & Event Engineering',
+    description: 'Multi-camera live switching, stage lighting design, sound capture, and event management.',
+    link: '/services',
+  },
+  {
+    number: '03',
+    title: 'High-Resolution Photography',
+    description: 'Documentary photojournalism, commercial portraiture, institutional stills, and field photography.',
+    link: '/services',
+  },
+  {
+    number: '04',
+    title: 'Broadcast Livestreaming',
+    description: 'End-to-end multi-channel live streaming for international summits, forums, and institutional launches.',
+    link: '/services',
+  },
+  {
+    number: '05',
+    title: 'Strategic Brand Marketing',
+    description: 'Visual identity systems, graphic design collateral, and multi-channel digital media strategy.',
+    link: '/services',
+  },
+];
+---
+
+<section class="py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+  <Container size="default">
+    <SectionHeading
+      eyebrow="PRODUCTION PILLARS"
+      title="CORE SERVICES & CAPABILITIES"
+      subtitle="Full-suite creative media, technical stage engineering, and visual storytelling."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      {
+        servicePillars.map((service) => (
+          <div class="p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col justify-between gap-6 transition-all hover:border-[rgba(245,235,230,0.25)]">
+            <div class="flex flex-col gap-4">
+              <span class="text-eyebrow text-[#AF4700]">{service.number} / SERVICE</span>
+              <h3 class="text-display-medium text-2xl text-[#F5EBE6]">{service.title}</h3>
+              <p class="text-body-small text-[#B8A399] leading-relaxed">{service.description}</p>
+            </div>
+            <div class="pt-4 border-t border-[rgba(245,235,230,0.08)]">
+              <a href={service.link} class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2">
+                Explore Pillar &rarr;
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 text-center">
+      <Button href="/services" variant="primary" size="lg">
+        View All Production Services
+      </Button>
+    </div>
+  </Container>
+</section>

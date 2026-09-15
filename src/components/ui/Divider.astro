@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+  variant?: 'subtle' | 'primary' | 'gradient';
+}
+
+const { class: className = '', variant = 'subtle' } = Astro.props;
+
+const variantClasses = {
+  subtle: 'border-t border-[rgba(245,235,230,0.12)]',
+  primary: 'border-t-2 border-[#AF4700]',
+  gradient: 'h-[1px] bg-gradient-to-r from-transparent via-[#AF4700]/50 to-transparent border-none',
+};
+---
+
+<hr class={`w-full my-8 ${variantClasses[variant]} ${className}`} />

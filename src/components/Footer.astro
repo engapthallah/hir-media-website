@@ -1,0 +1,229 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import { navigationConfig } from '../data/navigation';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Brand Info Column -->
+    <div class="footer-brand-col">
+      <a href="/" class="footer-logo-link" aria-label={`${siteConfig.name} Home`}>
+        <img
+          src={siteConfig.logo.src}
+          alt={siteConfig.logo.alt}
+          class="footer-logo-img"
+          width="140"
+          height="35"
+          loading="lazy"
+        />
+      </a>
+      <p class="footer-tagline">{siteConfig.tagline}</p>
+      <p class="footer-description">{siteConfig.description}</p>
+    </div>
+
+    <!-- Quick Links Navigation Column -->
+    <div class="footer-nav-col">
+      <h3 class="footer-col-title">Navigation</h3>
+      <ul class="footer-nav-list">
+        {
+          navigationConfig.map((item) => (
+            <li class="footer-nav-item">
+              <a href={item.href} class="footer-nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Verified Info & Location Column -->
+    <div class="footer-info-col">
+      <h3 class="footer-col-title">Company Info</h3>
+      <ul class="footer-info-list">
+        <li class="footer-info-item">
+          <span class="info-label">Founding Year:</span>
+          <span class="info-value">{siteConfig.foundingYear}</span>
+        </li>
+        <li class="footer-info-item">
+          <span class="info-label">Location:</span>
+          <!-- Neutral verified location wording -->
+          <span class="info-value">{siteConfig.location}</span>
+        </li>
+        <li class="footer-info-item">
+          <span class="info-label">Email:</span>
+          <span class="info-value text-verification">{siteConfig.contact.email}</span>
+        </li>
+        <li class="footer-info-item">
+          <span class="info-label">Phone:</span>
+          <span class="info-value text-verification">{siteConfig.contact.phone}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Legal & Copyright Bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-container">
+      <p class="copyright-text">
+        &copy; {currentYear} {siteConfig.name}. All rights reserved.
+      </p>
+      <p class="production-tag">
+        Est. {siteConfig.foundingYear} &bull; Visual Storytelling
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-surface-dark);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+    padding-top: 4rem;
+  }
+
+  .footer-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding) 4rem var(--container-padding);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Brand Column */
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-logo-link {
+    display: inline-block;
+    min-height: 44px;
+  }
+
+  .footer-logo-img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-description {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    max-width: 400px;
+    line-height: 1.6;
+  }
+
+  /* Column Titles */
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Navigation Column */
+  .footer-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-nav-link {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+  }
+
+  .footer-nav-link:hover,
+  .footer-nav-link:focus-visible {
+    color: var(--color-text-light);
+  }
+
+  /* Info Column */
+  .footer-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .footer-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .info-label {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .info-value {
+    color: var(--color-text-light);
+    font-weight: 500;
+  }
+
+  .text-verification {
+    color: #d97706; /* Muted amber warning indicator for unverified markers */
+    font-style: italic;
+  }
+
+  /* Bottom Bar */
+  .footer-bottom {
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0;
+    background-color: var(--color-bg-dark);
+  }
+
+  .footer-bottom-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Responsive Rules */
+  @media (min-width: 768px) {
+    .footer-container {
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 3rem;
+    }
+
+    .footer-bottom-container {
+      flex-direction: row;
+    }
+
+    .footer-nav-link {
+      min-height: auto;
+      line-height: 1.6;
+    }
+  }
+</style>

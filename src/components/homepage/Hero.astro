@@ -1,0 +1,71 @@
+---
+import Container from "../ui/Container.astro";
+import SectionLabel from "../ui/SectionLabel.astro";
+import Button from "../ui/Button.astro";
+import { primaryCTA } from "../../data/navigation";
+---
+
+<section
+  class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#120700]"
+>
+  <!-- Hero Widescreen Background Image with Priority LCP Loading -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/assets/images/my-hero.jpg"
+      alt="Hir Media Cinema Camera Production Rig"
+      width="1920"
+      height="1080"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+    />
+    <!-- Cinematic Dark Overlay for Text Readability & Mood -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#120700]/95 via-[#120700]/80 to-[#120700]/40"
+    >
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#120700] via-transparent to-black/30"
+    >
+    </div>
+  </div>
+
+  <!-- Hero Content Container -->
+  <Container size="default" class="relative z-10 py-20 lg:py-28">
+    <div class="max-w-3xl flex flex-col gap-6">
+      <SectionLabel text="MEDIA PRODUCTION & VISUAL AGENCY" />
+
+      <h1
+        class="text-display-xl text-[#F5EBE6] font-display uppercase tracking-wider leading-none"
+      >
+        WE CREATE STORIES THAT MOVE.
+      </h1>
+
+      <p class="text-body-large text-[#B8A399] max-w-2xl leading-relaxed">
+        Full-suite cinematography, stage production, broadcast livestreaming,
+        and strategic visual storytelling for high-impact institutions,
+        organizations, and brands.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-4">
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+        <Button href="#featured-work" variant="secondary" size="lg">
+          Explore Our Work
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

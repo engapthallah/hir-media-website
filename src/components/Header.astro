@@ -1,0 +1,963 @@
+---
+import { navigationConfig, primaryCTA } from '../data/navigation';
+import { siteConfig } from '../data/siteConfig';
+import { projectsData } from '../data/projects';
+
+const currentPath = Astro.url.pathname;
+
+const servicesMegaMenu = [
+  {
+    icon: '01',
+    title: 'Cinematography & Film',
+    description: 'On-location field cinematography, documentary direction & post-production color grading.',
+    href: '/services#cinematography',
+  },
+  {
+    icon: '02',
+    title: 'Photography',
+    description: 'High-resolution commercial photography, documentary assignments & institutional portraiture.',
+    href: '/services#photography',
+  },
+  {
+    icon: '03',
+    title: 'Event Production',
+    description: 'Comprehensive stage lighting design, live audio capture & multi-camera engineering.',
+    href: '/services#event-production',
+  },
+  {
+    icon: '04',
+    title: 'Broadcast Livestreaming',
+    description: 'Real-time multi-camera video broadcasting for international summits & assemblies.',
+    href: '/services#livestreaming',
+  },
+  {
+    icon: '05',
+    title: 'Branding & Creative',
+    description: 'Strategic visual identity systems, campaign design & digital media strategy.',
+    href: '/services#branding',
+  },
+];
+
+const featuredWorkPreview = projectsData.slice(0, 4);
+---
+
+<header id="site-header" class="site-header">
+  <div class="header-container">
+    <!-- Brand Logo -->
+    <a href="/" class="brand-logo-link" aria-label={`${siteConfig.name} Home`}>
+      <img
+        src={siteConfig.logo.src}
+        alt={siteConfig.logo.alt}
+        class="brand-logo-img"
+        width="160"
+        height="40"
+        loading="eager"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        {
+          navigationConfig.map((item) => {
+            const isActive =
+              item.href === '/events'
+                ? currentPath === '/events' || currentPath.startsWith('/events/')
+                : item.href === '/'
+                  ? currentPath === '/'
+                  : currentPath === item.href || currentPath.startsWith(item.href + '/');
+
+            return (
+              <li
+                class={`nav-item ${item.hasMegaMenu ? 'has-mega-menu' : ''}`}
+                data-nav-item={item.label.toLowerCase()}
+              >
+                <a
+                  href={item.href}
+                  class={`nav-link ${isActive ? 'is-active' : ''}`}
+                  aria-haspopup={item.hasMegaMenu ? 'true' : undefined}
+                  aria-expanded={item.hasMegaMenu ? 'false' : undefined}
+                >
+                  <span class="nav-label">{item.label}</span>
+                  {item.hasMegaMenu && (
+                    <svg class="mega-chevron" width="8" height="5" viewBox="0 0 8 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  )}
+                  <span class="active-indicator" />
+                </a>
+
+                {/* SERVICES MEGA MENU */}
+                {item.label === 'Services' && (
+                  <div class="mega-menu-panel services-mega-panel" role="region" aria-label="Services Submenu">
+                    <div class="mega-panel-content">
+                      <div class="mega-header-strip">
+                        <span class="mega-eyebrow">CAPABILITIES & SERVICES</span>
+                        <h3 class="mega-heading">OUR PRODUCTION PILLARS</h3>
+                      </div>
+                      <div class="services-mega-grid">
+                        {servicesMegaMenu.map((svc) => (
+                          <a href={svc.href} class="service-mega-card">
+                            <span class="service-card-num">{svc.icon}</span>
+                            <div class="service-card-body">
+                              <h4 class="service-card-title">{svc.title}</h4>
+                              <p class="service-card-desc">{svc.description}</p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                      <div class="mega-footer-strip">
+                        <a href="/services" class="mega-action-link">
+                          EXPLORE ALL SERVICES &rarr;
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* WORK MEGA MENU */}
+                {item.label === 'Work' && (
+                  <div class="mega-menu-panel work-mega-panel" role="region" aria-label="Work Submenu">
+                    <div class="mega-panel-content">
+                      <div class="mega-header-strip">
+                        <span class="mega-eyebrow">SELECTED PRODUCTIONS</span>
+                        <h3 class="mega-heading">PORTFOLIO PREVIEW</h3>
+                      </div>
+                      <div class="work-mega-grid">
+                        {featuredWorkPreview.map((proj) => (
+                          <a href="/work" class="work-mega-card">
+                            <div class="work-thumb-wrapper">
+                              <img
+                                src={proj.image}
+                                alt={proj.title}
+                                class="work-thumb-img"
+                                loading="lazy"
+                              />
+                              <span class="work-tag">{proj.category}</span>
+                            </div>
+                            <h4 class="work-card-title">{proj.title}</h4>
+                            <p class="work-card-desc">{proj.summary}</p>
+                          </a>
+                        ))}
+                      </div>
+                      <div class="mega-footer-strip">
+                        <a href="/work" class="mega-action-link">
+                          VIEW ALL WORK &rarr;
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <!-- Header Actions (Right Side) -->
+    <div class="header-actions">
+      <!-- Availability Indicator -->
+      <div class="availability-badge" title="Hir Media Studio Status">
+        <span class="status-pulse-dot" aria-hidden="true" />
+        <span class="availability-text">AVAILABLE FOR SELECT PROJECTS</span>
+      </div>
+
+      <!-- Primary CTA -->
+      <a href={primaryCTA.href} class="primary-cta-btn">
+        <span class="cta-text">{primaryCTA.label}</span>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle main navigation menu"
+      >
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Overlay Navigation Panel -->
+  <div id="mobile-menu" class="mobile-menu-panel" aria-hidden="true">
+    <div class="mobile-menu-backdrop" />
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <div class="mobile-availability">
+          <span class="status-pulse-dot" />
+          <span>AVAILABLE FOR SELECT PROJECTS</span>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          {
+            navigationConfig.map((item, idx) => {
+              const numStr = `0${idx + 1}`;
+              const isActive =
+                item.href === '/events'
+                  ? currentPath === '/events' || currentPath.startsWith('/events/')
+                  : currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href + '/'));
+
+              return (
+                <li
+                  class="mobile-nav-item"
+                  style={`--stagger-index: ${idx + 1}`}
+                >
+                  <a href={item.href} class={`mobile-nav-link ${isActive ? 'is-active' : ''}`}>
+                    <span class="mobile-item-num">{numStr}</span>
+                    <span class="mobile-item-text">{item.label}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="mobile-menu-bottom">
+        <a href={primaryCTA.href} class="mobile-cta-btn">
+          <span>{primaryCTA.label}</span>
+        </a>
+        <div class="mobile-company-meta">
+          <span class="meta-location">EST. {siteConfig.foundingYear} &bull; {siteConfig.location.toUpperCase()}</span>
+          <span class="meta-tagline">{siteConfig.tagline}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* ==========================================================================
+     HEADER BASE & LAYOUT STYLES
+     ========================================================================== */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(245, 235, 230, 0);
+    transition:
+      background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      backdrop-filter 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      padding 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Scrolled Dark Glass Header State */
+  .site-header.is-scrolled {
+    background-color: rgba(18, 7, 0, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(245, 235, 230, 0.08);
+  }
+
+  .header-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 1.25rem var(--container-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: padding 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-header.is-scrolled .header-container {
+    padding: 0.75rem var(--container-padding);
+  }
+
+  /* Brand Logo */
+  .brand-logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    min-height: 44px;
+    z-index: 10;
+  }
+
+  .brand-logo-img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 250ms ease;
+  }
+
+  .brand-logo-link:hover .brand-logo-img {
+    transform: scale(1.02);
+  }
+
+  /* ==========================================================================
+     DESKTOP NAVIGATION LINKS & HOVER STATES
+     ========================================================================== */
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    position: relative;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-item.is-open .nav-link {
+    color: var(--color-text-light);
+  }
+
+  .mega-chevron {
+    transition: transform var(--transition-fast);
+    opacity: 0.7;
+  }
+
+  .nav-item:hover .mega-chevron,
+  .nav-item.is-open .mega-chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+    color: var(--color-primary);
+  }
+
+  /* Terracotta Minimal Animated Underline */
+  .active-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-base);
+  }
+
+  .nav-link.is-active .active-indicator,
+  .nav-link:hover .active-indicator {
+    transform: scaleX(1);
+  }
+
+  /* ==========================================================================
+     MEGA MENU DROPDOWN PANELS
+     ========================================================================== */
+  .mega-menu-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100;
+  }
+
+  .nav-item:hover .mega-menu-panel,
+  .nav-item:focus-within .mega-menu-panel,
+  .nav-item.is-open .mega-menu-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mega-panel-content {
+    background-color: rgba(18, 7, 0, 0.94);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(245, 235, 230, 0.1);
+    border-radius: var(--radius-md);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .mega-header-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-bottom: 1px solid rgba(245, 235, 230, 0.08);
+    padding-bottom: 0.75rem;
+  }
+
+  .mega-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--color-primary);
+  }
+
+  .mega-heading {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+  }
+
+  .mega-footer-strip {
+    border-top: 1px solid rgba(245, 235, 230, 0.08);
+    padding-top: 0.875rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .mega-action-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .mega-action-link:hover {
+    color: var(--color-primary-hover);
+    transform: translateX(4px);
+  }
+
+  /* Services Mega Menu Grid */
+  .services-mega-panel {
+    width: 780px;
+  }
+
+  .services-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  .service-mega-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.875rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(46, 19, 0, 0.3);
+    border: 1px solid rgba(245, 235, 230, 0.05);
+    text-decoration: none;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .service-mega-card:hover {
+    background-color: rgba(46, 19, 0, 0.8);
+    border-color: rgba(175, 71, 0, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .service-card-num {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .service-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .service-card-title {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+  }
+
+  .service-card-desc {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  /* Work Mega Menu Grid */
+  .work-mega-panel {
+    width: 880px;
+  }
+
+  .work-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.875rem;
+  }
+
+  .work-mega-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: rgba(46, 19, 0, 0.3);
+    border: 1px solid rgba(245, 235, 230, 0.05);
+    padding: 0.5rem;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .work-mega-card:hover {
+    border-color: rgba(175, 71, 0, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .work-thumb-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: calc(var(--radius-sm) - 2px);
+  }
+
+  .work-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .work-mega-card:hover .work-thumb-img {
+    transform: scale(1.08);
+  }
+
+  .work-tag {
+    position: absolute;
+    bottom: 0.35rem;
+    left: 0.35rem;
+    background-color: rgba(18, 7, 0, 0.85);
+    color: var(--color-primary);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  .work-card-title {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .work-card-desc {
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ==========================================================================
+     HEADER ACTIONS (RIGHT SIDE)
+     ========================================================================== */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    z-index: 10;
+  }
+
+  /* Availability Indicator */
+  .availability-badge {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: rgba(46, 19, 0, 0.4);
+    border: 1px solid rgba(175, 71, 0, 0.2);
+    border-radius: 9999px;
+  }
+
+  .status-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+  }
+
+  .availability-text {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  /* Primary CTA Pill Button */
+  .primary-cta-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.35rem;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 9999px;
+    box-shadow: 0 4px 16px rgba(175, 71, 0, 0.25);
+    transition:
+      transform var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .primary-cta-btn:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 98, 8, 0.35);
+  }
+
+  /* Mobile Toggle Button */
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid rgba(245, 235, 230, 0.15);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 0;
+    transition: border-color var(--transition-fast);
+  }
+
+  .mobile-menu-btn:hover {
+    border-color: var(--color-primary);
+  }
+
+  .hamburger-bar {
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-text-light);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .bar-1 {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .bar-2 {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn[aria-expanded="true"] .bar-3 {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ==========================================================================
+     MOBILE FULL-SCREEN OVERLAY MENU
+     ========================================================================== */
+  .mobile-menu-panel {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 300ms ease, visibility 300ms ease;
+  }
+
+  .mobile-menu-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(18, 7, 0, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .mobile-menu-inner {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    padding: 6rem var(--container-padding) 3rem var(--container-padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  .mobile-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(175, 71, 0, 0.25);
+    border-radius: 9999px;
+    background-color: rgba(46, 19, 0, 0.4);
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .mobile-nav-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-menu-panel.is-open .mobile-nav-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(var(--stagger-index) * 50ms);
+  }
+
+  .mobile-nav-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.is-active {
+    color: var(--color-primary);
+    transform: translateX(6px);
+  }
+
+  .mobile-item-num {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 0.05em;
+  }
+
+  .mobile-menu-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-top: 1px solid rgba(245, 235, 230, 0.1);
+    padding-top: 1.5rem;
+  }
+
+  .mobile-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 9999px;
+    box-shadow: 0 4px 16px rgba(175, 71, 0, 0.3);
+  }
+
+  .mobile-company-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .meta-location {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .meta-tagline {
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  /* ==========================================================================
+     RESPONSIVE BREAKPOINTS (320px, 768px, 1024px, 1280px+)
+     ========================================================================== */
+  @media (min-width: 768px) {
+    .availability-badge {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .primary-cta-btn {
+      display: inline-flex;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .mega-menu-panel,
+    .mobile-nav-item,
+    .brand-logo-img,
+    .work-thumb-img {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<!-- Lightweight Accessible Vanilla JS Island (<1.2KB) -->
+<script>
+  function initHirHeader() {
+    const header = document.getElementById('site-header');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const mobilePanel = document.getElementById('mobile-menu');
+    const megaNavItems = document.querySelectorAll('.has-mega-menu');
+
+    if (!header) return;
+
+    // 1. Scroll Transformation Listener
+    function handleScroll() {
+      if (window.scrollY > 20) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial execution check
+
+    // 2. Mobile Drawer Toggle
+    if (toggleBtn && mobilePanel) {
+      function openMobileMenu() {
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        mobilePanel.setAttribute('aria-hidden', 'false');
+        mobilePanel.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        mobilePanel.setAttribute('aria-hidden', 'true');
+        mobilePanel.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+        if (isOpen) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      });
+
+      // Close menu on link click
+      const mobileLinks = mobilePanel.querySelectorAll('a');
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          closeMobileMenu();
+        });
+      });
+
+      // Keyboard Escape Handler
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+          closeMobileMenu();
+          toggleBtn.focus();
+        }
+      });
+    }
+
+    // 3. Accessible Mega Menu Keyboard & Touch Toggle
+    megaNavItems.forEach((item) => {
+      const link = item.querySelector('.nav-link');
+      if (!link) return;
+
+      link.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          // If on keyboard, allow toggling mega menu
+          const isExpanded = link.getAttribute('aria-expanded') === 'true';
+          link.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          item.classList.toggle('is-open', !isExpanded);
+        } else if (e.key === 'Escape') {
+          link.setAttribute('aria-expanded', 'false');
+          item.classList.remove('is-open');
+        }
+      });
+    });
+  }
+
+  // Initialize on DOM load and Astro page swaps
+  document.addEventListener('DOMContentLoaded', initHirHeader);
+  document.addEventListener('astro:page-load', initHirHeader);
+</script>

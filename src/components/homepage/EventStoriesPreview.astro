@@ -1,0 +1,56 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ImageFrame from '../ui/ImageFrame.astro';
+import Button from '../ui/Button.astro';
+import { eventsData } from '../../data/events';
+
+const featuredEvents = eventsData.slice(0, 3);
+---
+
+<section class="py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+  <Container size="default">
+    <SectionHeading
+      eyebrow="STAGE & EVENT PRODUCTION"
+      title="FLAGSHIP EVENT STORIES"
+      subtitle="Multi-camera stage engineering, live broadcasting, and conference coverage."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      {
+        featuredEvents.map((event) => (
+          <div class="card-editorial group flex flex-col">
+            <ImageFrame
+              src={event.coverImage}
+              alt={event.label}
+              aspectRatio="4-3"
+              overlay={true}
+            />
+            <div class="card-content flex flex-col justify-between flex-grow">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-eyebrow text-[#AF4700]">{event.label}</span>
+                  <span class="text-caption text-[#B8A399] font-mono">{event.location}</span>
+                </div>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6]">{event.title}</h3>
+                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{event.summary}</p>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-[rgba(245,235,230,0.08)]">
+                <Button href={`/events/${event.slug}`} variant="secondary" size="sm" class="w-full">
+                  Read Case Study
+                </Button>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 text-center">
+      <Button href="/events" variant="primary" size="lg">
+        View All Event Stories
+      </Button>
+    </div>
+  </Container>
+</section>

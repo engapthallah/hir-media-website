@@ -1,0 +1,48 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  aspectRatio?: '16-9' | '4-3' | '3-2' | '1-1' | '4-5' | '9-16';
+  overlay?: boolean;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  aspectRatio = '16-9',
+  overlay = false,
+  caption,
+  class: className = '',
+} = Astro.props;
+
+const aspectClasses: Record<string, string> = {
+  '16-9': 'aspect-[16/9]',
+  '4-3': 'aspect-[4/3]',
+  '3-2': 'aspect-[3/2]',
+  '1-1': 'aspect-square',
+  '4-5': 'aspect-[4/5]',
+  '9-16': 'aspect-[9/16]',
+};
+
+const aspectClass = aspectClasses[aspectRatio] || 'aspect-[16/9]';
+---
+
+<figure class={`relative overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] ${aspectClass} ${className}`}>
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+  />
+  {overlay && <div class="absolute inset-0 bg-gradient-to-t from-[#120700]/60 via-transparent to-transparent pointer-events-none" />}
+  {
+    caption && (
+      <figcaption class="absolute bottom-3 left-3 right-3 text-caption text-[#F5EBE6] bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded text-xs">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

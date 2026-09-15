@@ -1,0 +1,26 @@
+---
+import Container from '../ui/Container.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+  <Container size="default">
+    <div class="text-center max-w-3xl mx-auto flex flex-col gap-6">
+      <SectionLabel text="VERIFIED INSTITUTIONAL EXPERIENCE" />
+      <h2 class="text-display-large text-[#F5EBE6]">TRUSTED BY LEADING ORGANIZATIONS</h2>
+      <p class="text-body text-[#B8A399] leading-relaxed">
+        Providing reliable cinematography, broadcasting, and media services for high-trust institutional partners in Somaliland since {siteConfig.foundingYear}.
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 mt-6">
+        {
+          siteConfig.verifiedClients.map((client) => (
+            <span class="text-display-medium text-2xl md:text-3xl text-[#F5EBE6] tracking-wider uppercase border-b border-[#AF4700]/40 pb-1">
+              {client}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

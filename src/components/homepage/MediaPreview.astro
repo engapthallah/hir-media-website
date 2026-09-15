@@ -1,0 +1,53 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ImageFrame from '../ui/ImageFrame.astro';
+import Button from '../ui/Button.astro';
+import { mediaData } from '../../data/media';
+
+const featuredMedia = mediaData.slice(0, 3);
+---
+
+<section class="py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)]">
+  <Container size="default">
+    <SectionHeading
+      eyebrow="STUDIO DISCOURSE"
+      title="HIR PODCAST & MEDIA SUITE"
+      subtitle="In-house studio recordings, editorial conversations, and creative media industry insights."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      {
+        featuredMedia.map((item) => (
+          <div class="card-editorial group flex flex-col">
+            <ImageFrame
+              src={item.poster}
+              alt={item.title}
+              aspectRatio="16-9"
+              overlay={true}
+            />
+            <div class="card-content flex flex-col justify-between flex-grow">
+              <div>
+                <span class="text-eyebrow text-[#AF4700]">{item.category}</span>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{item.title}</h3>
+                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{item.summary}</p>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-[rgba(245,235,230,0.08)]">
+                <a href="/podcast" class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2">
+                  Listen / Watch Discourse &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 text-center">
+      <Button href="/podcast" variant="secondary" size="lg">
+        Explore Podcast & Media Archive
+      </Button>
+    </div>
+  </Container>
+</section>

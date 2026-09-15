@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import ImageFrame from '../../components/ui/ImageFrame.astro';
+import Button from '../../components/ui/Button.astro';
+import { eventsData } from '../../data/events';
+import { siteConfig } from '../../data/siteConfig';
+import { primaryCTA } from '../../data/navigation';
+---
+
+<BaseLayout
+  title={`Flagship Event Stories | ${siteConfig.name}`}
+  description="Explore Hir Media's 5 flagship event stories, multi-camera stage engineering, and event coverage across Somaliland."
+>
+  <!-- HERO BANNER -->
+  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <div class="max-w-3xl flex flex-col gap-6">
+        <SectionLabel text="STAGE & BROADCAST" />
+        <h1 class="text-display-xl text-[#F5EBE6]">FLAGSHIP EVENT STORIES</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed">
+          Case studies documenting multi-camera stage lighting, live audio engineering, and event photojournalism.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- EVENTS LIST GRID -->
+  <section class="py-24 bg-[#1C0B00]">
+    <Container size="default">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {
+          eventsData.map((event) => (
+            <div class="card-editorial group flex flex-col">
+              <ImageFrame
+                src={event.coverImage}
+                alt={event.label}
+                aspectRatio="4-3"
+                overlay={true}
+              />
+              <div class="card-content flex flex-col justify-between flex-grow">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-eyebrow text-[#AF4700]">{event.label}</span>
+                    <span class="text-caption text-taupe font-mono">{event.location}</span>
+                  </div>
+                  <h2 class="text-display-medium text-xl text-[#F5EBE6]">{event.title}</h2>
+                  <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{event.summary}</p>
+                </div>
+                
+                <div class="pt-4 mt-4 border-t border-[rgba(245,235,230,0.08)]">
+                  <Button href={`/events/${event.slug}`} variant="secondary" size="sm" class="w-full">
+                    Read Case Study
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center">
+    <Container size="default">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6]">PLANNING A STAGE EVENT?</h2>
+        <p class="text-body text-[#B8A399]">Discuss multi-camera broadcasting, audio recording, and stage lighting for your event.</p>
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

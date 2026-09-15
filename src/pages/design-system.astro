@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import Button from '../components/ui/Button.astro';
+import ImageFrame from '../components/ui/ImageFrame.astro';
+import Divider from '../components/ui/Divider.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const candidateImages = [
+  { src: '/assets/images/candidates/69.webp', label: 'Candidate 69.webp (Cinema Rig Stage Light)', aspect: '16-9' as const },
+  { src: '/assets/images/candidates/72.webp', label: 'Candidate 72.webp (Broadcast Director Console)', aspect: '4-3' as const },
+  { src: '/assets/images/candidates/68.webp', label: 'Candidate 68.webp (Cinema Lens Shallow DOF)', aspect: '3-2' as const },
+  { src: '/assets/images/candidates/1.webp', label: 'Candidate 1.webp (Documentary Field Still)', aspect: '1-1' as const },
+  { src: '/assets/images/candidates/6.webp', label: 'Candidate 6.webp (Production Rigs & Equipment)', aspect: '4-5' as const },
+];
+---
+
+<BaseLayout title={`${siteConfig.name} | Design System QA`} robots="noindex, nofollow">
+  <div class="py-16 bg-[#120700]">
+    <Container size="default">
+      
+      <!-- QA Page Header Banner -->
+      <div class="mb-16 pb-8 border-b border-[rgba(245,235,230,0.12)]">
+        <SectionLabel text="INTERNAL VISUAL DESIGN SYSTEM (QA)" />
+        <h1 class="text-display-xl mt-3 text-[#F5EBE6]">THE DIGITAL CINEMATIC EXHIBITION</h1>
+        <p class="text-body-large text-[#B8A399] mt-2 max-w-3xl">
+          Internal design system QA testing environment. Demonstrates typography scale, proposed color tokens, button variants, image aspect ratio frames, candidate imagery, and editorial card foundations.
+        </p>
+      </div>
+
+      <!-- 1. COLOR SYSTEM TOKENS -->
+      <section class="mb-20">
+        <SectionHeading eyebrow="01 / COLOR SYSTEM" title="PROPOSED DIGITAL TOKENS" subtitle="Tested for UI contrast, photography harmony, and WCAG 2.2 AA readability." />
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+          <div class="p-6 rounded-md bg-[#AF4700] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/10">
+            <span class="font-bold text-sm">Primary Accent</span>
+            <span class="font-mono text-xs">#AF4700</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#D96208] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/10">
+            <span class="font-bold text-sm">Primary Hover</span>
+            <span class="font-mono text-xs">#D96208</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#120700] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/20">
+            <span class="font-bold text-sm">Deep Background</span>
+            <span class="font-mono text-xs">#120700</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#2E1300] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/20">
+            <span class="font-bold text-sm">Dark Surface</span>
+            <span class="font-mono text-xs">#2E1300</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#1C0B00] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/20">
+            <span class="font-bold text-sm">Card Surface</span>
+            <span class="font-mono text-xs">#1C0B00</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#F5EBE6] text-[#120700] flex flex-col justify-between h-36 border border-black/10">
+            <span class="font-bold text-sm">Light Text</span>
+            <span class="font-mono text-xs">#F5EBE6</span>
+          </div>
+          <div class="p-6 rounded-md bg-[#B8A399] text-[#120700] flex flex-col justify-between h-36 border border-black/10">
+            <span class="font-bold text-sm">Muted Text</span>
+            <span class="font-mono text-xs">#B8A399</span>
+          </div>
+          <div class="p-6 rounded-md bg-[rgba(245,235,230,0.12)] text-[#F5EBE6] flex flex-col justify-between h-36 border border-white/20">
+            <span class="font-bold text-sm">Border Stroke</span>
+            <span class="font-mono text-xs">rgba(245, 235, 230, 0.12)</span>
+          </div>
+        </div>
+      </section>
+
+      <Divider variant="subtle" class="my-16" />
+
+      <!-- 2. TYPOGRAPHY HIERARCHY SCALE -->
+      <section class="mb-20">
+        <SectionHeading eyebrow="02 / TYPOGRAPHY SCALE" title="EDITORIAL TYPE HIERARCHY" subtitle="Display headlines in Bebas Neue, paired with Montserrat body and metadata." />
+        
+        <div class="flex flex-col gap-8 mt-10 p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.12)]">
+          <div>
+            <span class="text-caption text-taupe block mb-1">Display XL (Bebas Neue)</span>
+            <p class="text-display-xl">WE CREATE VISUAL STORIES</p>
+          </div>
+          <Divider variant="subtle" class="my-2" />
+          <div>
+            <span class="text-caption text-taupe block mb-1">Display Large (Bebas Neue)</span>
+            <p class="text-display-large">CINEMATIC & STAGE PRODUCTION</p>
+          </div>
+          <Divider variant="subtle" class="my-2" />
+          <div>
+            <span class="text-caption text-taupe block mb-1">Heading H1 (Bebas Neue)</span>
+            <h1>BROADCAST & DOCUMENTARY FILMMAKING</h1>
+          </div>
+          <Divider variant="subtle" class="my-2" />
+          <div>
+            <span class="text-caption text-taupe block mb-1">Heading H2 (Bebas Neue)</span>
+            <h2>HIGH-RESOLUTION PHOTOGRAPHY MATRIX</h2>
+          </div>
+          <Divider variant="subtle" class="my-2" />
+          <div>
+            <span class="text-caption text-taupe block mb-1">Heading H3 (Bebas Neue)</span>
+            <h3>STRATEGIC SOCIAL BRANDING & MARKETING</h3>
+          </div>
+          <Divider variant="subtle" class="my-2" />
+          <div>
+            <span class="text-caption text-taupe block mb-1">Body Large (Montserrat)</span>
+            <p class="text-body-large">
+              Founded in 2015 in Hargeisa, Hir Media operates as a multidisciplinary media agency specializing in visual storytelling, cinematography, and stage production.
+            </p>
+          </div>
+          <div>
+            <span class="text-caption text-taupe block mb-1">Body Standard (Montserrat)</span>
+            <p class="text-body">
+              All photography, audio engineering, broadcasting, and video editing are delivered directly by our team to ensure cinema-grade quality and institutional trust.
+            </p>
+          </div>
+          <div>
+            <span class="text-caption text-taupe block mb-1">Eyebrow / Label (Montserrat Bold Upper)</span>
+            <SectionLabel text="VERIFIED PRODUCTION STANDARDS" />
+          </div>
+        </div>
+      </section>
+
+      <Divider variant="subtle" class="my-16" />
+
+      <!-- 3. BUTTON SYSTEM -->
+      <section class="mb-20">
+        <SectionHeading eyebrow="03 / BUTTON SYSTEM" title="REFINED BUTTON VARIANTS" subtitle="Tactile, confident buttons featuring 44px minimum touch targets and focus states." />
+        
+        <div class="flex flex-wrap items-center gap-6 mt-8 p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.12)]">
+          <Button variant="primary" size="lg">Discuss a Project (Primary Large)</Button>
+          <Button variant="primary" size="md">Start a Conversation (Primary Medium)</Button>
+          <Button variant="secondary" size="md">View Portfolio (Secondary Medium)</Button>
+          <Button variant="ghost" size="md">Read Case Study (Ghost)</Button>
+        </div>
+      </section>
+
+      <Divider variant="subtle" class="my-16" />
+
+      <!-- 4. IMAGE ART DIRECTION & CANDIDATE ASSETS -->
+      <section class="mb-20">
+        <SectionHeading eyebrow="04 / IMAGE ART DIRECTION" title="CANDIDATE MEDIA TESTING" subtitle="Testing candidate images inside the reusable ImageFrame aspect ratio system. (Hero decision remains open)." />
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+          {candidateImages.map((img) => (
+            <div class="flex flex-col gap-3">
+              <ImageFrame
+                src={img.src}
+                alt={img.label}
+                aspectRatio={img.aspect}
+                overlay={true}
+                caption={img.label}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Divider variant="subtle" class="my-16" />
+
+      <!-- 5. EDITORIAL CARD SYSTEM PRIMITIVES -->
+      <section class="mb-20">
+        <SectionHeading eyebrow="05 / CARD PRIMITIVES" title="EDITORIAL CARD PATTERNS" subtitle="Image-led card foundations for future Portfolio, Event, and Service showcases." />
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+          <!-- Service Card Primitive -->
+          <div class="card-editorial">
+            <ImageFrame src="/assets/images/candidates/69.webp" alt="Cinematography" aspectRatio="16-9" />
+            <div class="card-content">
+              <SectionLabel text="01 / FILM & CINEMA" />
+              <h3 class="text-xl text-[#F5EBE6]">Documentary Filmmaking</h3>
+              <p class="text-body-small">Cinema-grade visual production, field cinematography, and full post-production editing.</p>
+            </div>
+          </div>
+
+          <!-- Event Card Primitive -->
+          <div class="card-editorial">
+            <ImageFrame src="/assets/images/candidates/72.webp" alt="Stage Production" aspectRatio="16-9" />
+            <div class="card-content">
+              <SectionLabel text="EVENT STORY 01" />
+              <h3 class="text-xl text-[#F5EBE6]">Stage & Event Coverage</h3>
+              <p class="text-body-small">Full multi-camera stage lighting, audio recording, and live event coverage.</p>
+            </div>
+          </div>
+
+          <!-- Podcast Card Primitive -->
+          <div class="card-editorial">
+            <ImageFrame src="/assets/images/candidates/68.webp" alt="Studio Discourse" aspectRatio="16-9" />
+            <div class="card-content">
+              <SectionLabel text="HIR PODCAST" />
+              <h3 class="text-xl text-[#F5EBE6]">Studio Video Discourse</h3>
+              <p class="text-body-small">Editorial podcast recordings featuring creative discourse and industry insights.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </Container>
+  </div>
+</BaseLayout>

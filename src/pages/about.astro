@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import ImageFrame from '../components/ui/ImageFrame.astro';
+import Button from '../components/ui/Button.astro';
+import Divider from '../components/ui/Divider.astro';
+import { siteConfig } from '../data/siteConfig';
+import { primaryCTA } from '../data/navigation';
+---
+
+<BaseLayout
+  title={`About ${siteConfig.name} | Creative Media & Production Agency`}
+  description="Learn about Hir Media's founding heritage since 2015 in Hargeisa, Somaliland, specialized production capabilities, and verified experience with governmental bodies and international NGOs."
+>
+  <!-- 01 — PAGE HERO -->
+  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <div class="max-w-3xl flex flex-col gap-6">
+        <SectionLabel text="ABOUT HIR MEDIA" />
+        <h1 class="text-display-xl text-[#F5EBE6]">
+          VISUAL STORYTELLING & PRODUCTION SINCE {siteConfig.foundingYear}.
+        </h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed">
+          Founded in {siteConfig.foundingYear} in {siteConfig.location}, Hir Media operates as a multidisciplinary media agency specializing in media, graphic design, cinematography, stage production, and broadcasting.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 02 — WHO WE ARE -->
+  <section class="py-24 bg-[#1C0B00]">
+    <Container size="default">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <SectionLabel text="WHO WE ARE" />
+          <h2 class="text-display-large text-[#F5EBE6]">
+            CREATIVE VISION BACKED BY PRODUCTION EXPERIENCE.
+          </h2>
+          <p class="text-body text-[#B8A399] leading-relaxed">
+            Hir Media was established by a forward-thinking team of media professionals, visual storytellers, filmmakers, and digital strategists. We bring deep commitment to visual excellence, technical accuracy, and cultural authenticity.
+          </p>
+          <p class="text-body text-[#B8A399] leading-relaxed">
+            Our team collaborates with non-governmental organizations, humanitarian agencies, governmental institutions, and commercial clients to produce media that communicates clearly and creates lasting impact.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <ImageFrame
+            src="/assets/images/72.webp"
+            alt="Hir Media Production Team at Work"
+            aspectRatio="4-3"
+            overlay={true}
+            caption="Broadcast Control & Technical Media Production"
+          />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 03 — PRODUCTION APPROACH & CAPABILITIES -->
+  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <SectionHeading
+        eyebrow="PRODUCTION APPROACH"
+        title="END-TO-END CAPABILITIES"
+        subtitle="Our production methodology combines technical rigor with visual storytelling."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
+        <div class="p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4">
+          <span class="text-eyebrow text-[#AF4700]">01 / CINEMATOGRAPHY</span>
+          <h3 class="text-display-medium text-2xl text-[#F5EBE6]">Field & Lens Craft</h3>
+          <p class="text-body-small text-[#B8A399] leading-relaxed">
+            On-location camera rigging, lens selection, audio capture, and color grading for documentaries and commercial films.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4">
+          <span class="text-eyebrow text-[#AF4700]">02 / STAGE & EVENT</span>
+          <h3 class="text-display-medium text-2xl text-[#F5EBE6]">Stage Engineering</h3>
+          <p class="text-body-small text-[#B8A399] leading-relaxed">
+            Multi-camera live switching, stage lighting, sound engineering, and event broadcasting.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4">
+          <span class="text-eyebrow text-[#AF4700]">03 / BRANDING</span>
+          <h3 class="text-display-medium text-2xl text-[#F5EBE6]">Visual Strategy</h3>
+          <p class="text-body-small text-[#B8A399] leading-relaxed">
+            Strategic graphic design, brand identity systems, and digital communication strategies.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 04 — VERIFIED EXPERIENCE -->
+  <section class="py-20 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)]">
+    <Container size="default">
+      <div class="text-center max-w-3xl mx-auto flex flex-col gap-6">
+        <SectionLabel text="VERIFIED EXPERIENCE" />
+        <h2 class="text-display-large text-[#F5EBE6]">INSTITUTIONAL RELIABILITY</h2>
+        <p class="text-body text-[#B8A399] leading-relaxed">
+          As documented in our company materials, Hir Media has provided visual production services for high-trust organizations including:
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-8 mt-4">
+          {
+            siteConfig.verifiedClients.map((client) => (
+              <span class="text-display-medium text-2xl text-[#F5EBE6]">{client}</span>
+            ))
+          }
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 05 — CLOSING CTA -->
+  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)]">
+    <Container size="default" class="text-center">
+      <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6]">COLLABORATE WITH HIR MEDIA</h2>
+        <p class="text-body text-[#B8A399]">Discuss your upcoming cinematography, event production, or branding project.</p>
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

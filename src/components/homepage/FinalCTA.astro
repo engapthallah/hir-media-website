@@ -1,0 +1,24 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import { primaryCTA } from '../../data/navigation';
+---
+
+<section class="py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)] text-center">
+  <Container size="default">
+    <div class="max-w-3xl mx-auto flex flex-col items-center gap-6">
+      <span class="text-eyebrow text-[#AF4700]">READY TO START A PROJECT?</span>
+      <h2 class="text-display-large text-4xl md:text-5xl text-[#F5EBE6]">
+        LET’S CREATE STORIES THAT MOVE.
+      </h2>
+      <p class="text-body-large text-[#B8A399] max-w-xl leading-relaxed">
+        Partner with Hir Media for cinematography, stage production engineering, broadcast livestreaming, or visual identity branding.
+      </p>
+      <div class="pt-4">
+        <Button href={primaryCTA.href} variant="primary" size="lg">
+          {primaryCTA.label}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

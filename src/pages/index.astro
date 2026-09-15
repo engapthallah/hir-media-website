@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/homepage/Hero.astro';
+import BrandPositioning from '../components/homepage/BrandPositioning.astro';
+import ServicesPreview from '../components/homepage/ServicesPreview.astro';
+import FeaturedWork from '../components/homepage/FeaturedWork.astro';
+import EventStoriesPreview from '../components/homepage/EventStoriesPreview.astro';
+import MediaPreview from '../components/homepage/MediaPreview.astro';
+import CredibilityBanner from '../components/homepage/CredibilityBanner.astro';
+import FinalCTA from '../components/homepage/FinalCTA.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`${siteConfig.name} | Visual Storytelling & Cinema Production Agency`}
+  description={siteConfig.description}
+>
+  <Hero />
+  <BrandPositioning />
+  <ServicesPreview />
+  <FeaturedWork />
+  <EventStoriesPreview />
+  <MediaPreview />
+  <CredibilityBanner />
+  <FinalCTA />
+</BaseLayout>
