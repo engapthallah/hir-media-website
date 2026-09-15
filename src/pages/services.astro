@@ -1,54 +1,84 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/ui/Container.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import SectionLabel from '../components/ui/SectionLabel.astro';
-import ImageFrame from '../components/ui/ImageFrame.astro';
-import Button from '../components/ui/Button.astro';
-import Divider from '../components/ui/Divider.astro';
-import { siteConfig } from '../data/siteConfig';
-import { primaryCTA } from '../data/navigation';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import ImageFrame from "../components/ui/ImageFrame.astro";
+import Button from "../components/ui/Button.astro";
+import Divider from "../components/ui/Divider.astro";
+import { siteConfig } from "../data/siteConfig";
+import { primaryCTA } from "../data/navigation";
 
 const servicesDetailed = [
   {
-    number: '01',
-    title: 'Cinematography & Film Production',
-    subtitle: 'Cinema-grade visual storytelling & documentary production.',
-    description: 'Our film production capabilities encompass on-location field cinematography, documentary direction, audio capture, and full post-production editing and color grading.',
-    deliverables: ['Documentary Films', 'Commercial Media', 'Field Cinematography', 'Post-Production & Color Grading'],
-    image: '/assets/images/69.webp',
+    number: "01",
+    title: "Cinematography & Film Production",
+    subtitle: "Cinema-grade visual storytelling & documentary production.",
+    description:
+      "Our film production capabilities encompass on-location field cinematography, documentary direction, audio capture, and full post-production editing and color grading.",
+    deliverables: [
+      "Documentary Films",
+      "Commercial Media",
+      "Field Cinematography",
+      "Post-Production & Color Grading",
+    ],
+    image: "/assets/images/cinematography.webp",
   },
   {
-    number: '02',
-    title: 'Stage & Event Production',
-    subtitle: 'Comprehensive stage lighting, audio & multi-camera engineering.',
-    description: 'We engineer complete technical setups for stage conferences, forums, and cultural events, providing stage lighting, multi-channel sound, and live camera switching.',
-    deliverables: ['Stage Lighting Rigs', 'Multi-Camera Switching', 'Live Audio Capture', 'Stage Management'],
-    image: '/assets/images/72.webp',
+    number: "02",
+    title: "Stage & Event Production",
+    subtitle: "Comprehensive stage lighting, audio & multi-camera engineering.",
+    description:
+      "We engineer complete technical setups for stage conferences, forums, and cultural events, providing stage lighting, multi-channel sound, and live camera switching.",
+    deliverables: [
+      "Stage Lighting Rigs",
+      "Multi-Camera Switching",
+      "Live Audio Capture",
+      "Stage Management",
+    ],
+    image: "/assets/images/Stage.webp",
   },
   {
-    number: '03',
-    title: 'High-Resolution Photography',
-    subtitle: 'Commercial, documentary & event photojournalism.',
-    description: 'High-resolution image capture covering corporate events, humanitarian projects, documentary field assignments, and commercial portraiture.',
-    deliverables: ['Event Photojournalism', 'Documentary Photography', 'Institutional Stills', 'Commercial Portraiture'],
-    image: '/assets/images/1.webp',
+    number: "03",
+    title: "High-Resolution Photography",
+    subtitle: "Commercial, documentary & event photojournalism.",
+    description:
+      "High-resolution image capture covering corporate events, humanitarian projects, documentary field assignments, and commercial portraiture.",
+    deliverables: [
+      "Event Photojournalism",
+      "Documentary Photography",
+      "Institutional Stills",
+      "Commercial Portraiture",
+    ],
+    image: "/assets/images/1.webp",
   },
   {
-    number: '04',
-    title: 'Broadcast Livestreaming',
-    subtitle: 'Real-time multi-camera video broadcasting.',
-    description: 'End-to-end video streaming services enabling international organizations to broadcast live events, summits, and press conferences globally.',
-    deliverables: ['Live Video Streaming', 'Multi-Camera Rigs', 'Real-Time Audio Mixing', 'Broadcast Engineering'],
-    image: '/assets/images/6.webp',
+    number: "04",
+    title: "Broadcast Livestreaming",
+    subtitle: "Real-time multi-camera video broadcasting.",
+    description:
+      "End-to-end video streaming services enabling international organizations to broadcast live events, summits, and press conferences globally.",
+    deliverables: [
+      "Live Video Streaming",
+      "Multi-Camera Rigs",
+      "Real-Time Audio Mixing",
+      "Broadcast Engineering",
+    ],
+    image: "/assets/images/6.webp",
   },
   {
-    number: '05',
-    title: 'Strategic Brand & Social Marketing',
-    subtitle: 'Visual identity, graphic design & digital communications.',
-    description: 'Strategic visual branding, campaign materials, graphic design, and multi-platform media strategy to build brand presence.',
-    deliverables: ['Brand Identity Systems', 'Graphic Design', 'Campaign Collateral', 'Digital Media Strategy'],
-    image: '/assets/images/68.webp',
+    number: "05",
+    title: "Strategic Brand & Social Marketing",
+    subtitle: "Visual identity, graphic design & digital communications.",
+    description:
+      "Strategic visual branding, campaign materials, graphic design, and multi-platform media strategy to build brand presence.",
+    deliverables: [
+      "Brand Identity Systems",
+      "Graphic Design",
+      "Campaign Collateral",
+      "Digital Media Strategy",
+    ],
+    image: "/assets/images/68.webp",
   },
 ];
 ---
@@ -64,7 +94,8 @@ const servicesDetailed = [
         <SectionLabel text="OUR CAPABILITIES" />
         <h1 class="text-display-xl text-[#F5EBE6]">PRODUCTION SERVICES</h1>
         <p class="text-body-large text-[#B8A399] leading-relaxed">
-          Full-suite visual production, stage engineering, and digital communications delivered by our specialized team in Somaliland.
+          Full-suite visual production, stage engineering, and digital
+          communications delivered by our specialized team in Somaliland.
         </p>
       </div>
     </Container>
@@ -76,19 +107,31 @@ const servicesDetailed = [
       <div class="flex flex-col gap-24">
         {
           servicesDetailed.map((service, index) => (
-            <div class={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-              <div class={`lg:col-span-6 flex flex-col gap-6 ${index % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
+            <div
+              class={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}
+            >
+              <div
+                class={`lg:col-span-6 flex flex-col gap-6 ${index % 2 === 1 ? "lg:order-2" : "lg:order-1"}`}
+              >
                 <SectionLabel text={`${service.number} / SERVICE PILLAR`} />
-                <h2 class="text-display-large text-[#F5EBE6]">{service.title}</h2>
-                <p class="text-body-large text-[#AF4700] font-semibold">{service.subtitle}</p>
-                <p class="text-body text-[#B8A399] leading-relaxed">{service.description}</p>
-                
+                <h2 class="text-display-large text-[#F5EBE6]">
+                  {service.title}
+                </h2>
+                <p class="text-body-large text-[#AF4700] font-semibold">
+                  {service.subtitle}
+                </p>
+                <p class="text-body text-[#B8A399] leading-relaxed">
+                  {service.description}
+                </p>
+
                 <div class="pt-4 border-t border-[rgba(245,235,230,0.08)]">
-                  <span class="text-caption text-taupe block uppercase tracking-wider mb-3">Key Deliverables</span>
+                  <span class="text-caption text-taupe block uppercase tracking-wider mb-3">
+                    Key Deliverables
+                  </span>
                   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-small text-[#F5EBE6]">
                     {service.deliverables.map((item) => (
                       <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#AF4700]"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#AF4700]" />
                         {item}
                       </li>
                     ))}
@@ -96,7 +139,9 @@ const servicesDetailed = [
                 </div>
               </div>
 
-              <div class={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-1' : 'lg:order-2'}`}>
+              <div
+                class={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-1" : "lg:order-2"}`}
+              >
                 <ImageFrame
                   src={service.image}
                   alt={service.title}
@@ -112,11 +157,18 @@ const servicesDetailed = [
   </section>
 
   <!-- CLOSING CTA -->
-  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center">
+  <section
+    class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center"
+  >
     <Container size="default">
       <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <h2 class="text-display-large text-4xl text-[#F5EBE6]">REQUIRE PRODUCTION SERVICES?</h2>
-        <p class="text-body text-[#B8A399]">Contact our team to discuss your project brief and technical requirements.</p>
+        <h2 class="text-display-large text-4xl text-[#F5EBE6]">
+          REQUIRE PRODUCTION SERVICES?
+        </h2>
+        <p class="text-body text-[#B8A399]">
+          Contact our team to discuss your project brief and technical
+          requirements.
+        </p>
         <Button href={primaryCTA.href} variant="primary" size="lg">
           {primaryCTA.label}
         </Button>
