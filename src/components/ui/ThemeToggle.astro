@@ -1,0 +1,179 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+}
+
+const { class: className = '', id = 'theme-toggle-btn' } = Astro.props;
+---
+
+<button
+  type="button"
+  id={id}
+  class={`theme-toggle-btn ${className}`}
+  aria-label="Switch to dark mode"
+  aria-pressed="false"
+>
+  <span class="icon-container" aria-hidden="true">
+    <!-- Sun Icon (Active in Light / Day Mode) -->
+    <svg
+      class="sun-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>
+
+    <!-- Moon Icon (Active in Dark / Night Mode) -->
+    <svg
+      class="moon-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  </span>
+</button>
+
+<style>
+  .theme-toggle-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background-color: rgba(18, 7, 0, 0.05);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      transform var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  :global(html.dark) .theme-toggle-btn {
+    background-color: rgba(245, 235, 230, 0.05);
+  }
+
+  .theme-toggle-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .theme-toggle-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .icon-container {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sun-icon,
+  .moon-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition:
+      transform var(--transition-base),
+      opacity var(--transition-base);
+  }
+
+  /* Default (Light / Day Mode): Show Moon icon to indicate clicking toggles Dark Mode */
+  .sun-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  /* Dark / Night Mode: Show Sun icon to indicate clicking toggles Light Mode */
+  :global(html.dark) .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  :global(html.dark) .moon-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sun-icon,
+    .moon-icon,
+    .theme-toggle-btn {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  function setupThemeToggles() {
+    const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
+    if (!toggleButtons.length) return;
+
+    function updateToggleUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      toggleButtons.forEach((btn) => {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      });
+    }
+
+    // Initial state setup
+    updateToggleUI();
+
+    // Attach listener to each toggle instance (e.g., header & mobile drawer)
+    toggleButtons.forEach((btn) => {
+      if (btn.hasAttribute('data-theme-listener')) return;
+      btn.setAttribute('data-theme-listener', 'true');
+
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('hir-theme', isDark ? 'dark' : 'light');
+        updateToggleUI();
+      });
+    });
+  }
+
+  // Initialize on page load and Astro view transitions
+  document.addEventListener('DOMContentLoaded', setupThemeToggles);
+  document.addEventListener('astro:page-load', setupThemeToggles);
+</script>

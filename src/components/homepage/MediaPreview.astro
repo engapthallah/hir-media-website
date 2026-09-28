@@ -8,18 +8,23 @@ import { mediaData } from '../../data/media';
 const featuredMedia = mediaData.slice(0, 3);
 ---
 
-<section class="py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
-    <SectionHeading
-      eyebrow="STUDIO DISCOURSE"
-      title="HIR PODCAST & MEDIA SUITE"
-      subtitle="In-house studio recordings, editorial conversations, and creative media industry insights."
-    />
+<section class="relative py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle Editorial Watermark Number -->
+  <span class="section-watermark">05</span>
+
+  <Container size="default" class="relative z-10">
+    <div class="reveal-up">
+      <SectionHeading
+        eyebrow="STUDIO DISCOURSE"
+        title="HIR PODCAST & MEDIA SUITE"
+        subtitle="In-house studio recordings, editorial conversations, and creative media industry insights."
+      />
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
       {
-        featuredMedia.map((item) => (
-          <div class="card-editorial group flex flex-col">
+        featuredMedia.map((item, idx) => (
+          <div class={`card-editorial group flex flex-col reveal-scale stagger-${(idx % 3) + 1}`}>
             <ImageFrame
               src={item.poster}
               alt={item.title}
@@ -29,13 +34,14 @@ const featuredMedia = mediaData.slice(0, 3);
             <div class="card-content flex flex-col justify-between flex-grow">
               <div>
                 <span class="text-eyebrow text-[#AF4700]">{item.category}</span>
-                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{item.title}</h3>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1 transition-colors group-hover:text-[#AF4700]">{item.title}</h3>
                 <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{item.summary}</p>
               </div>
 
               <div class="pt-4 mt-4 border-t border-[rgba(245,235,230,0.08)]">
-                <a href="/podcast" class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2">
-                  Listen / Watch Discourse &rarr;
+                <a href="/podcast" class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2 group">
+                  <span>Listen / Watch Discourse</span>
+                  <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
                 </a>
               </div>
             </div>
@@ -44,7 +50,7 @@ const featuredMedia = mediaData.slice(0, 3);
       }
     </div>
 
-    <div class="mt-14 text-center">
+    <div class="mt-14 text-center reveal-fade">
       <Button href="/podcast" variant="secondary" size="lg">
         Explore Podcast & Media Archive
       </Button>

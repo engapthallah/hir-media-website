@@ -5,6 +5,7 @@ export interface ProjectItem {
   image: string;
   aspect: '16-9' | '4-3' | '3-2' | '1-1';
   summary: string;
+  youtubeUrl?: string;
 }
 
 export const projectsData: ProjectItem[] = [
@@ -15,6 +16,7 @@ export const projectsData: ProjectItem[] = [
     image: '/assets/images/2 home.webp',
     aspect: '16-9',
     summary: 'Cinematography and field documentation capturing local visual narratives across Somaliland.',
+    youtubeUrl: 'https://www.youtube.com/watch?v=sAty_u4GCgs&list=PLIo6ncNeRZiuRwtT6SEh8I_Wd7YBeKIkx',
   },
   {
     id: 'stage-production-01',
@@ -52,17 +54,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: 'film-cinematography-02',
     title: 'Cinema Lens & Field Rig Production',
-    category: 'Film',
+    category: 'Events',
     image: '/assets/images/50.webp',
     aspect: '16-9',
     summary: 'Anamorphic lens cinematography, camera movement, and post-production color grading.',
   },
-  {
-    id: 'photojournalism-02',
-    title: 'Humanitarian Photojournalism',
-    category: 'Photography',
-    image: '/assets/images/80.webp',
-    aspect: '3-2',
-    summary: 'Documentary photojournalism capturing humanitarian initiatives and local communities.',
-  },
+
 ];

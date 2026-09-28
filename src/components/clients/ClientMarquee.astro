@@ -1,0 +1,130 @@
+---
+import type { ClientSector } from '../../data/clients';
+
+interface Props {
+  sector: ClientSector;
+  speedSeconds?: number;
+}
+
+const { sector, speedSeconds = 35 } = Astro.props;
+const { clients, direction } = sector;
+
+// Duplicate client items internally for seamless looping
+const repeatTimes = clients.length < 4 ? 4 : 3;
+const animName = direction === 'left' ? 'marquee-left' : 'marquee-right';
+const duration = `${speedSeconds}s`;
+---
+
+<div class="marquee-container relative w-full overflow-hidden py-3 select-none group">
+  <!-- Ambient edge gradient fade masks -->
+  <div class="absolute left-0 top-0 bottom-0 w-12 md:w-24 z-10 pointer-events-none bg-gradient-to-r from-[#120700] to-transparent"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-12 md:w-24 z-10 pointer-events-none bg-gradient-to-l from-[#120700] to-transparent"></div>
+
+  <!-- Marquee continuous scrolling track -->
+  <div 
+    class={`marquee-track flex items-center gap-5 md:gap-8 w-max ${animName}`}
+    style={`--anim-duration: ${duration};`}
+  >
+    {Array.from({ length: repeatTimes }).flatMap((_, setIdx) => 
+      clients.map((client, idx) => {
+        const isDuplicate = setIdx > 0;
+        return (
+          <div 
+            key={`${client.id}-${setIdx}-${idx}`}
+            aria-hidden={isDuplicate ? "true" : undefined}
+            class="client-card flex flex-col items-center justify-center gap-3 py-5 px-6 md:px-8 rounded-lg bg-[rgba(245,235,230,0.02)] border border-[rgba(245,235,230,0.06)] hover:border-[#AF4700]/50 hover:bg-[rgba(175,71,0,0.06)] transition-all duration-300 shrink-0 min-w-[200px] md:min-w-[240px] text-center group/card cursor-default"
+          >
+            <!-- Real Organization Logo Container -->
+            <div class="logo-wrapper flex items-center justify-center h-12 md:h-16 w-full max-w-[180px] md:max-w-[220px]">
+              <img 
+                src={client.logo} 
+                alt={client.alt}
+                class="client-logo object-contain transition-all duration-300 filter brightness-95 group-hover/card:brightness-110"
+                loading="lazy"
+                onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden logo-fallback text-xs font-mono tracking-wider text-[#AF4700] uppercase opacity-75 py-1 px-2 border border-[#AF4700]/30 rounded">
+                [ {client.name} LOGO ]
+              </span>
+            </div>
+
+            <!-- Organization Name -->
+            <span class="text-xs md:text-sm font-medium text-[#F5EBE6] tracking-wide max-w-[220px] leading-tight group-hover/card:text-white transition-colors">
+              {client.name}
+            </span>
+          </div>
+        );
+      })
+    )}
+  </div>
+</div>
+
+<style>
+  .client-logo {
+    width: auto;
+    height: auto;
+    max-height: 44px;
+    max-width: 170px;
+  }
+
+  @media (min-width: 768px) {
+    .client-logo {
+      max-height: 52px;
+      max-width: 190px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .client-logo {
+      max-height: 60px;
+      max-width: 210px;
+    }
+  }
+
+  .marquee-track {
+    will-change: transform;
+  }
+
+  .marquee-left {
+    animation: marqueeLeft var(--anim-duration, 35s) linear infinite;
+  }
+
+  .marquee-right {
+    animation: marqueeRight var(--anim-duration, 35s) linear infinite;
+  }
+
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeLeft {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marqueeRight {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      justify-content: center !important;
+    }
+    .marquee-container {
+      overflow: visible !important;
+    }
+  }
+</style>

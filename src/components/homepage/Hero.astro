@@ -8,8 +8,8 @@ import { primaryCTA } from "../../data/navigation";
 <section
   class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#120700]"
 >
-  <!-- Hero Widescreen Background Image with Priority LCP Loading -->
-  <div class="absolute inset-0 z-0">
+  <!-- Hero Widescreen Background Image with Priority LCP Loading & Subtle Parallax -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
     <img
       src="/assets/images/my-hero-1280w.webp"
       srcset="/assets/images/my-hero-640w.webp 640w, /assets/images/my-hero-1024w.webp 1024w, /assets/images/my-hero-1280w.webp 1280w"
@@ -20,37 +20,34 @@ import { primaryCTA } from "../../data/navigation";
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+      data-parallax-speed="-0.1"
+      class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out image-cinematic-zoom"
     />
-    <!-- Cinematic Dark Overlay for Text Readability & Mood -->
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-[#120700]/95 via-[#120700]/80 to-[#120700]/40"
-    >
-    </div>
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-[#120700] via-transparent to-black/30"
-    >
-    </div>
+    <!-- Cinematic Theme-Aware Overlay for Text Readability & Mood -->
+    <div class="absolute inset-0 hero-overlay-r"></div>
+    <div class="absolute inset-0 hero-overlay-b"></div>
   </div>
 
-  <!-- Hero Content Container -->
+  <!-- Hero Content Container with Staggered Scroll Reveals -->
   <Container size="default" class="relative z-10 py-20 lg:py-28">
     <div class="max-w-3xl flex flex-col gap-6">
-      <SectionLabel text="MEDIA PRODUCTION & VISUAL AGENCY" />
+      <div class="reveal-fade">
+        <SectionLabel text="MEDIA PRODUCTION & VISUAL AGENCY" />
+      </div>
 
       <h1
-        class="text-display-xl text-[#F5EBE6] font-display uppercase tracking-wider leading-none"
+        class="text-display-xl text-[#F5EBE6] font-display uppercase tracking-wider leading-none reveal-up stagger-1"
       >
         WE CREATE STORIES THAT MOVE.
       </h1>
 
-      <p class="text-body-large text-[#B8A399] max-w-2xl leading-relaxed">
+      <p class="text-body-large text-[#B8A399] max-w-2xl leading-relaxed reveal-up stagger-2">
         Full-suite cinematography, stage production, broadcast livestreaming,
         and strategic visual storytelling for high-impact institutions,
         organizations, and brands.
       </p>
 
-      <div class="flex flex-wrap items-center gap-4 pt-4">
+      <div class="flex flex-wrap items-center gap-4 pt-4 reveal-up stagger-3">
         <Button href={primaryCTA.href} variant="primary" size="lg">
           {primaryCTA.label}
         </Button>
@@ -60,9 +57,28 @@ import { primaryCTA } from "../../data/navigation";
       </div>
     </div>
   </Container>
+
+  <!-- Bottom Hero Scroll Indicator Line -->
+  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 reveal-fade stagger-4">
+    <span class="text-[9px] font-mono tracking-[0.25em] text-[#B8A399]/60 uppercase">SCROLL</span>
+    <div class="w-[1px] h-6 bg-gradient-to-b from-[#AF4700] to-transparent animate-pulse"></div>
+  </div>
 </section>
 
 <style>
+  .hero-overlay-r {
+    background: linear-gradient(
+      to right,
+      var(--hero-overlay-from),
+      var(--hero-overlay-via),
+      var(--hero-overlay-to)
+    );
+  }
+
+  .hero-overlay-b {
+    background: linear-gradient(to top, var(--color-bg-dark), transparent);
+  }
+
   /* Reduced Motion Support */
   @media (prefers-reduced-motion: reduce) {
     img {

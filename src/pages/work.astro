@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
 import SectionLabel from '../components/ui/SectionLabel.astro';
 import ImageFrame from '../components/ui/ImageFrame.astro';
 import Button from '../components/ui/Button.astro';
+import SectionBridge from '../components/ui/SectionBridge.astro';
 import { projectsData } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
 import { primaryCTA } from '../data/navigation';
@@ -13,78 +13,439 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
 ---
 
 <BaseLayout
-  title={`Portfolio Exhibition | ${siteConfig.name}`}
-  description="Explore Hir Media's visual portfolio matrix featuring cinematography, photography stills, stage production, and branding collateral."
+  title={`Portfolio | ${siteConfig.name}`}
+  description="Explore Hir Media's visual portfolio featuring cinematography, photography, events, and branding."
 >
-  <!-- HERO BANNER -->
-  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
-      <div class="max-w-3xl flex flex-col gap-6">
-        <SectionLabel text="VISUAL MATRIX" />
-        <h1 class="text-display-xl text-[#F5EBE6]">PORTFOLIO EXHIBITION</h1>
-        <p class="text-body-large text-[#B8A399] leading-relaxed">
-          Curated visual storytelling, field cinematography stills, and stage production coverage from our media library.
-        </p>
-      </div>
-    </Container>
-  </section>
 
-  <!-- PORTFOLIO GALLERY MATRIX -->
-  <section class="py-24 bg-[#1C0B00]">
+  <!-- =========================================================
+       HERO (Two-Column Editorial Composition - Compact Spacing)
+  ========================================================== -->
+  <section class="relative overflow-hidden bg-[#120700]">
     <Container size="default">
-      
-      <!-- Category Filter Pills (Secondary Navigation) -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
-        {
-          categories.map((cat, idx) => (
-            <button
-              type="button"
-              class={`px-5 py-2.5 rounded text-xs font-body font-bold uppercase tracking-wider transition-all cursor-pointer min-h-[44px] ${
-                idx === 0
-                  ? 'bg-[#AF4700] text-[#F5EBE6]'
-                  : 'bg-transparent text-[#B8A399] border border-[rgba(245,235,230,0.12)] hover:text-[#F5EBE6] hover:bg-white/5'
-              }`}
-            >
-              {cat}
-            </button>
-          ))
-        }
-      </div>
 
-      <!-- Portfolio Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {
-          projectsData.map((project) => (
-            <div class="card-editorial group">
-              <ImageFrame
-                src={project.image}
-                alt={project.title}
-                aspectRatio={project.aspect}
-                overlay={true}
-              />
-              <div class="card-content">
-                <span class="text-eyebrow text-[#AF4700]">{project.category}</span>
-                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{project.title}</h3>
-                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{project.summary}</p>
-              </div>
+      <div class="relative pt-12 pb-8 md:pt-16 md:pb-10 lg:pt-20 lg:pb-12">
+
+        <!-- Decorative editorial marker -->
+        <div
+          class="absolute top-6 md:top-8 right-0 hidden md:flex items-center gap-3 text-[#B8A399]/40 reveal-fade"
+        >
+          <span class="text-[9px] uppercase tracking-[0.3em] font-body">
+            Hir Media / Work
+          </span>
+          <span class="w-12 h-px bg-[#AF4700]/50"></span>
+        </div>
+
+        <!-- Main Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+
+          <!-- LEFT: TITLE -->
+          <div class="lg:col-span-7">
+
+            <!-- Label -->
+            <div class="flex items-center gap-3 mb-3 md:mb-4 reveal-fade">
+              <span
+                class="w-2 h-2 rounded-full bg-[#AF4700] shadow-[0_0_14px_rgba(175,71,0,0.45)]"
+              ></span>
+
+              <span
+                class="text-[#AF4700] text-[10px] md:text-[11px] font-body font-bold uppercase tracking-[0.22em]"
+              >
+                Visual Matrix
+              </span>
             </div>
+
+            <!-- Heading -->
+            <h1
+              class="text-[#F5EBE6] font-display uppercase leading-[0.82] tracking-[-0.045em] reveal-up stagger-1"
+            >
+              <span
+                class="block text-[clamp(4rem,9vw,8rem)]"
+              >
+                Portfolio
+              </span>
+
+              <span
+                class="block text-[#AF4700] text-[clamp(4rem,9vw,8rem)]"
+              >
+                Exhibition<span class="text-[#F5EBE6]">'</span>
+              </span>
+            </h1>
+
+          </div>
+
+
+          <!-- RIGHT: INTRO -->
+          <div class="lg:col-span-5 lg:pt-7 reveal-up stagger-2">
+
+            <div class="relative max-w-xl lg:ml-auto">
+
+              <!-- Vertical accent -->
+              <div
+                class="absolute left-0 top-1 bottom-1 w-px bg-[#AF4700]/60"
+              ></div>
+
+              <div class="pl-6 md:pl-8">
+
+                <div class="mb-2">
+                  <span
+                    class="text-[#B8A399]/50 text-[9px] font-body font-bold uppercase tracking-[0.25em]"
+                  >
+                    Selected Work
+                  </span>
+                </div>
+
+                <p
+                  class="text-[#B8A399] text-base md:text-lg lg:text-[1.1rem] leading-[1.65] max-w-lg"
+                >
+                  Curated visual storytelling capturing documentary field
+                  production, multi-camera stage lighting, commercial
+                  portraiture, and strategic brand identities.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Bottom Metadata Row -->
+        <div
+          class="mt-8 md:mt-10 pt-4 border-t border-[#F5EBE6]/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 reveal-fade stagger-3"
+        >
+
+          <span
+            class="text-[#B8A399]/45 text-[9px] font-body uppercase tracking-[0.22em]"
+          >
+            Cinematography · Photography · Events · Branding
+          </span>
+
+          <span
+            class="text-[#B8A399]/35 text-[9px] font-body uppercase tracking-[0.22em]"
+          >
+            Archive / 01
+          </span>
+
+        </div>
+
+      </div>
+
+    </Container>
+
+    <!-- Subtle line divider -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-[#F5EBE6]/10"></div>
+
+  </section>
+
+  <SectionBridge number="01" label="THE VISUAL ARCHIVE" />
+
+  <!-- =========================================================
+       PORTFOLIO EXHIBITION
+  ========================================================== -->
+  <section class="relative bg-[#1C0B00] pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+    <span class="section-watermark">01</span>
+
+    <Container size="default" class="relative z-10">
+
+      <!-- Section header & Minimal category filter -->
+      <div
+        class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-10 pb-5 border-b border-[rgba(245,235,230,0.08)] reveal-up"
+      >
+
+        <div>
+          <SectionLabel text="THE ARCHIVE" />
+
+          <h2
+            class="mt-2.5 text-[#F5EBE6] font-display text-3xl md:text-5xl uppercase tracking-[-0.035em]"
+          >
+            Selected Projects
+          </h2>
+        </div>
+
+        <!-- Minimal editorial category navigation -->
+        <nav
+          aria-label="Portfolio categories"
+          class="flex flex-wrap gap-x-6 gap-y-3 md:gap-x-8 items-center"
+        >
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-filter={cat}
+                class:list={[
+                  'portfolio-filter',
+                  'relative',
+                  'pb-2',
+                  'text-xs',
+                  'font-body',
+                  'font-bold',
+                  'uppercase',
+                  'tracking-[0.18em]',
+                  'transition-colors',
+                  'duration-300',
+                  'cursor-pointer',
+                  'focus-visible:outline-none',
+                  idx === 0
+                    ? 'is-active text-[#AF4700]'
+                    : 'text-[#B8A399] hover:text-[#F5EBE6]',
+                ]}
+              >
+                {cat}
+
+                <span
+                  class:list={[
+                    'filter-line absolute left-0 right-0 bottom-0 h-[2px] bg-[#AF4700] transition-transform duration-300 origin-left',
+                    idx === 0 ? 'scale-x-100' : 'scale-x-0',
+                  ]}
+                ></span>
+              </button>
+            ))
+          }
+        </nav>
+
+      </div>
+
+
+      <!-- =====================================================
+           GALLERY (3-col Desktop, 2-col Tablet, 1-col Mobile)
+      ====================================================== -->
+      <div
+        id="portfolio-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-8 gap-y-10 md:gap-y-14"
+      >
+
+        {
+          projectsData.map((project, index) => (
+            <article
+              class={`portfolio-item group flex flex-col reveal-scale stagger-${(index % 3) + 1}`}
+              data-category={project.category}
+            >
+
+              <!-- Image frame with hover zoom -->
+              {project.youtubeUrl ? (
+                <a
+                  href={project.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch ${project.title} on YouTube`}
+                  class="relative block overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
+                >
+                  <div
+                    class="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  >
+                    <ImageFrame
+                      src={project.image}
+                      alt={project.title}
+                      aspectRatio={project.aspect}
+                      overlay={true}
+                    />
+                  </div>
+
+                  <!-- Number Badge -->
+                  <div
+                    class="absolute top-4 left-4 z-10 px-2.5 py-1 rounded bg-[#120700]/75 backdrop-blur-sm border border-[rgba(245,235,230,0.12)]"
+                  >
+                    <span
+                      class="text-[10px] text-[#F5EBE6] font-body font-bold tracking-widest"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <!-- Cinematic Dark Overlay & Centered Play Icon -->
+                  <div
+                    class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2.5 bg-[#120700]/30 group-hover:bg-[#120700]/55 transition-all duration-500 backdrop-blur-[1px] group-hover:backdrop-blur-none"
+                  >
+                    <div
+                      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#120700]/80 border border-[rgba(245,235,230,0.25)] text-[#F5EBE6] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#AF4700] group-hover:border-[#AF4700] group-hover:text-white"
+                    >
+                      <svg
+                        class="w-5 h-5 sm:w-6 sm:h-6 translate-x-0.5"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                    <span
+                      class="text-[10px] font-mono font-semibold tracking-widest text-[#F5EBE6] uppercase bg-[#120700]/80 px-3 py-1 rounded-full border border-[rgba(245,235,230,0.2)] opacity-85 group-hover:opacity-100 group-hover:border-[#AF4700]/60 group-hover:bg-[#AF4700]/20 transition-all duration-500"
+                    >
+                      WATCH PROJECT
+                    </span>
+                  </div>
+                </a>
+              ) : (
+                <div
+                  class="relative overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)]"
+                >
+                  <div
+                    class="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  >
+                    <ImageFrame
+                      src={project.image}
+                      alt={project.title}
+                      aspectRatio={project.aspect}
+                      overlay={true}
+                    />
+                  </div>
+
+                  <!-- Number Badge -->
+                  <div
+                    class="absolute top-4 left-4 z-10 px-2.5 py-1 rounded bg-[#120700]/75 backdrop-blur-sm border border-[rgba(245,235,230,0.12)]"
+                  >
+                    <span
+                      class="text-[10px] text-[#F5EBE6] font-body font-bold tracking-widest"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+
+              <!-- Project info -->
+              <div class="pt-4 flex flex-col flex-grow">
+
+                <div
+                  class="flex items-center justify-between gap-4 mb-1.5"
+                >
+                  <span
+                    class="text-[11px] text-[#AF4700] font-body font-bold uppercase tracking-[0.18em]"
+                  >
+                    {project.category}
+                  </span>
+
+                  <span
+                    class="h-px flex-1 bg-[rgba(245,235,230,0.08)]"
+                  ></span>
+                </div>
+
+                <h3
+                  class="text-[#F5EBE6] font-display text-2xl md:text-3xl uppercase tracking-[-0.025em] transition-colors duration-300 group-hover:text-[#AF4700]"
+                >
+                  {project.title}
+                </h3>
+
+                <p
+                  class="mt-2 text-[#B8A399] text-xs md:text-sm leading-relaxed"
+                >
+                  {project.summary}
+                </p>
+
+              </div>
+
+            </article>
           ))
         }
+
       </div>
 
     </Container>
   </section>
 
-  <!-- CLOSING CTA -->
-  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center">
+  <SectionBridge number="02" label="START A PRODUCTION" />
+
+  <!-- =========================================================
+       STATEMENT / CTA
+  ========================================================== -->
+  <section class="relative bg-[#120700] overflow-hidden">
     <Container size="default">
-      <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <h2 class="text-display-large text-4xl text-[#F5EBE6]">DISCUSS YOUR PROJECT</h2>
-        <p class="text-body text-[#B8A399]">Partner with our team for cinematography, photography, or stage coverage.</p>
-        <Button href={primaryCTA.href} variant="primary" size="lg">
-          {primaryCTA.label}
-        </Button>
+
+      <div
+        class="py-16 md:py-24 border-t border-[rgba(245,235,230,0.1)]"
+      >
+
+        <div class="max-w-4xl">
+
+          <div class="reveal-fade">
+            <SectionLabel text="LET'S CREATE" />
+          </div>
+
+          <h2
+            class="mt-4 md:mt-5 text-[#F5EBE6] font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.04em] uppercase reveal-up stagger-1"
+          >
+            Your story
+            <span class="text-[#AF4700]"> deserves</span>
+            <br />
+            to be seen.
+          </h2>
+
+          <div
+            class="mt-6 md:mt-8 flex flex-col sm:flex-row sm:items-center gap-6 md:gap-10 reveal-up stagger-2"
+          >
+
+            <p
+              class="max-w-md text-[#B8A399] text-sm md:text-base leading-relaxed"
+            >
+              From concept to final frame, let's create visual work that
+              gives your brand, event, or story a lasting presence.
+            </p>
+
+            <Button
+              href={primaryCTA.href}
+              variant="primary"
+              size="lg"
+            >
+              {primaryCTA.label}
+            </Button>
+
+          </div>
+
+        </div>
+
       </div>
+
     </Container>
   </section>
+
+
+  <!-- =========================================================
+       FILTER FUNCTIONALITY SCRIPT
+  ========================================================== -->
+  <script>
+    const filters = document.querySelectorAll('.portfolio-filter');
+    const items = document.querySelectorAll('.portfolio-item');
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        const selected = filter.getAttribute('data-filter');
+
+        // Update active filter styling
+        filters.forEach((item) => {
+          item.classList.remove('is-active', 'text-[#AF4700]');
+          item.classList.add('text-[#B8A399]');
+
+          const line = item.querySelector('.filter-line');
+          if (line) {
+            line.classList.remove('scale-x-100');
+            line.classList.add('scale-x-0');
+          }
+        });
+
+        filter.classList.add('is-active', 'text-[#AF4700]');
+        filter.classList.remove('text-[#B8A399]');
+
+        const activeLine = filter.querySelector('.filter-line');
+        if (activeLine) {
+          activeLine.classList.remove('scale-x-0');
+          activeLine.classList.add('scale-x-100');
+        }
+
+        // Filter project items
+        items.forEach((item) => {
+          const category = item.getAttribute('data-category');
+
+          if (selected === 'All' || category === selected) {
+            (item as HTMLElement).style.display = '';
+          } else {
+            (item as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
 </BaseLayout>

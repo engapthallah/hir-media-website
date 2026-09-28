@@ -1,0 +1,96 @@
+---
+---
+
+<script>
+  // Hir Media — Replayable Cinematic Scroll Observer & Lightweight Parallax Handler
+  (function initScrollObserver() {
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Intersection Observer for Continuous Replayable Scroll Reveals
+    function setupObserver() {
+      const revealElements = document.querySelectorAll(
+        '.reveal, .reveal-up, .reveal-fade, .reveal-scale, .reveal-line'
+      );
+
+      if (!revealElements.length) return;
+
+      if (isReducedMotion) {
+        revealElements.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -30px 0px',
+        threshold: 0.05,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+          } else {
+            // Reset animation state when leaving viewport so transition replays upon re-entry
+            entry.target.classList.remove('is-revealed');
+          }
+        });
+      }, observerOptions);
+
+      revealElements.forEach((el) => observer.observe(el));
+    }
+
+    // 2. Performance-Conscious Parallax Layer Handler
+    function setupParallax() {
+      if (isReducedMotion) return;
+
+      const parallaxElements = document.querySelectorAll('[data-parallax-speed]');
+      if (!parallaxElements.length) return;
+
+      let ticking = false;
+
+      function updateParallax() {
+        const scrollTop = window.scrollY || window.pageYOffset;
+
+        parallaxElements.forEach((el) => {
+          const element = el as HTMLElement;
+          const speed = parseFloat(element.dataset.parallaxSpeed || '0');
+          const rect = element.getBoundingClientRect();
+          const elementTop = rect.top + scrollTop;
+          const viewportHeight = window.innerHeight;
+
+          // Calculate displacement whenever layer is within or near viewport
+          if (rect.top < viewportHeight && rect.bottom > 0) {
+            const offset = (scrollTop - elementTop) * speed;
+            element.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+          }
+        });
+
+        ticking = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      updateParallax();
+    }
+
+    // Initialize on DOM Ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        setupObserver();
+        setupParallax();
+      });
+    } else {
+      setupObserver();
+      setupParallax();
+    }
+  })();
+</script>

@@ -1,26 +1,59 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
+import ClientMarquee from '../clients/ClientMarquee.astro';
+import { clientSectors } from '../../data/clients';
 import { siteConfig } from '../../data/siteConfig';
+
+// Assign natural speeds per sector based on item count
+const sectorSpeeds: Record<string, number> = {
+  'public-sector': 38,
+  'private-sector': 28,
+  'international-ngos': 36,
+  'local-ngos': 28,
+};
 ---
 
-<section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
-    <div class="text-center max-w-3xl mx-auto flex flex-col gap-6">
-      <SectionLabel text="VERIFIED INSTITUTIONAL EXPERIENCE" />
-      <h2 class="text-display-large text-[#F5EBE6]">TRUSTED BY LEADING ORGANIZATIONS</h2>
-      <p class="text-body text-[#B8A399] leading-relaxed">
-        Providing reliable cinematography, broadcasting, and media services for high-trust institutional partners in Somaliland since {siteConfig.foundingYear}.
-      </p>
-      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 mt-6">
-        {
-          siteConfig.verifiedClients.map((client) => (
-            <span class="text-display-medium text-2xl md:text-3xl text-[#F5EBE6] tracking-wider uppercase border-b border-[#AF4700]/40 pb-1">
-              {client}
-            </span>
-          ))
-        }
+<section class="relative py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle ambient glow background -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[#AF4700]/5 blur-[140px] pointer-events-none rounded-full"></div>
+
+  <Container size="default" class="relative z-10">
+    <!-- SECTION INTRO -->
+    <div class="text-center max-w-3xl mx-auto flex flex-col gap-6 mb-16 md:mb-24">
+      <div class="reveal-fade">
+        <SectionLabel text="VERIFIED EXPERIENCE" />
       </div>
+      <h2 class="text-display-large text-4xl md:text-5xl text-[#F5EBE6] tracking-tight reveal-up stagger-1">
+        INSTITUTIONAL PARTNERS & CLIENTS
+      </h2>
+      <p class="text-body text-[#B8A399] leading-relaxed reveal-up stagger-2">
+        Providing reliable cinematography, broadcasting, media strategy, and event production for high-trust institutional clients across Somaliland since {siteConfig.foundingYear}.
+      </p>
+    </div>
+
+    <!-- FOUR SECTORS -->
+    <div class="flex flex-col gap-16 md:gap-20">
+      {
+        clientSectors.map((sector) => {
+          const speed = sectorSpeeds[sector.id] || 32;
+          return (
+            <div class="flex flex-col gap-5 reveal-up">
+              <!-- SECTOR EDITORIAL HEADING -->
+              <div class="flex flex-col gap-1">
+                
+                <h3 class="text-display-medium text-2xl md:text-3xl text-[#F5EBE6] font-semibold tracking-wide">
+                  {sector.title}
+                </h3>
+                <div class="w-full h-[1px] bg-gradient-to-r from-[#AF4700]/60 via-[#AF4700]/20 to-transparent mt-2"></div>
+              </div>
+
+              <!-- MARQUEE ROW -->
+              <ClientMarquee sector={sector} speedSeconds={speed} />
+            </div>
+          );
+        })
+      }
     </div>
   </Container>
 </section>

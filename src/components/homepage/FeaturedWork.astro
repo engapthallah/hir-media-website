@@ -8,27 +8,74 @@ import { projectsData } from '../../data/projects';
 const featuredProjects = projectsData.slice(0, 6);
 ---
 
-<section id="featured-work" class="py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
-    <SectionHeading
-      eyebrow="SELECTED PORTFOLIO"
-      title="FEATURED WORK MATRIX"
-      subtitle="Visual storytelling, cinematography, and stage production across Somaliland."
-    />
+<section id="featured-work" class="relative py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle Editorial Watermark Number -->
+  <span class="section-watermark">03</span>
+
+  <Container size="default" class="relative z-10">
+    <div class="reveal-up">
+      <SectionHeading
+        eyebrow="SELECTED PORTFOLIO"
+        title="FEATURED WORK MATRIX"
+        subtitle="Visual storytelling, cinematography, and stage production across Somaliland."
+      />
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
       {
-        featuredProjects.map((project) => (
-          <div class="card-editorial group">
-            <ImageFrame
-              src={project.image}
-              alt={project.title}
-              aspectRatio={project.aspect}
-              overlay={true}
-            />
+        featuredProjects.map((project, idx) => (
+          <div class={`card-editorial group reveal-scale stagger-${(idx % 3) + 1}`}>
+            {project.youtubeUrl ? (
+              <a
+                href={project.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${project.title} on YouTube`}
+                class="relative block overflow-hidden rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
+              >
+                <div class="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                  <ImageFrame
+                    src={project.image}
+                    alt={project.title}
+                    aspectRatio={project.aspect}
+                    overlay={true}
+                  />
+                </div>
+
+                <!-- Cinematic Dark Overlay & Centered Play Icon -->
+                <div
+                  class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2.5 bg-[#120700]/30 group-hover:bg-[#120700]/55 transition-all duration-500 backdrop-blur-[1px] group-hover:backdrop-blur-none"
+                >
+                  <div
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#120700]/80 border border-[rgba(245,235,230,0.25)] text-[#F5EBE6] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#AF4700] group-hover:border-[#AF4700] group-hover:text-white"
+                  >
+                    <svg
+                      class="w-5 h-5 sm:w-6 sm:h-6 translate-x-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <span
+                    class="text-[10px] font-mono font-semibold tracking-widest text-[#F5EBE6] uppercase bg-[#120700]/80 px-3 py-1 rounded-full border border-[rgba(245,235,230,0.2)] opacity-85 group-hover:opacity-100 group-hover:border-[#AF4700]/60 group-hover:bg-[#AF4700]/20 transition-all duration-500"
+                  >
+                    WATCH PROJECT
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <ImageFrame
+                src={project.image}
+                alt={project.title}
+                aspectRatio={project.aspect}
+                overlay={true}
+              />
+            )}
             <div class="card-content">
               <span class="text-eyebrow text-[#AF4700]">{project.category}</span>
-              <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{project.title}</h3>
+              <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1 transition-colors group-hover:text-[#AF4700]">{project.title}</h3>
               <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{project.summary}</p>
             </div>
           </div>
@@ -36,7 +83,7 @@ const featuredProjects = projectsData.slice(0, 6);
       }
     </div>
 
-    <div class="mt-14 text-center">
+    <div class="mt-14 text-center reveal-fade">
       <Button href="/work" variant="secondary" size="lg">
         Explore Full Portfolio Matrix
       </Button>

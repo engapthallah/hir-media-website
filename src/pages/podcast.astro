@@ -5,6 +5,7 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import SectionLabel from '../components/ui/SectionLabel.astro';
 import ImageFrame from '../components/ui/ImageFrame.astro';
 import Button from '../components/ui/Button.astro';
+import SectionBridge from '../components/ui/SectionBridge.astro';
 import { mediaData } from '../data/media';
 import { siteConfig } from '../data/siteConfig';
 import { primaryCTA } from '../data/navigation';
@@ -15,39 +16,92 @@ import { primaryCTA } from '../data/navigation';
   description="Explore Hir Podcast video discourses, studio conversations, and creative media production dialogues."
 >
   <!-- HERO BANNER -->
-  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
+  <section class="relative py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <Container size="default" class="relative z-10">
       <div class="max-w-3xl flex flex-col gap-6">
-        <SectionLabel text="STUDIO DISCOURSE" />
-        <h1 class="text-display-xl text-[#F5EBE6]">HIR PODCAST & MEDIA SUITE</h1>
-        <p class="text-body-large text-[#B8A399] leading-relaxed">
+        <div class="reveal-fade">
+          <SectionLabel text="STUDIO DISCOURSE" />
+        </div>
+        <h1 class="text-display-xl text-[#F5EBE6] reveal-up stagger-1">HIR PODCAST & MEDIA SUITE</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed reveal-up stagger-2">
           In-house studio recordings and editorial conversations on media production, visual storytelling, and creative industry insights.
         </p>
       </div>
     </Container>
   </section>
 
+  <SectionBridge number="01" label="FEATURED STUDIO DISCOURSE" />
+
   <!-- FEATURED PODCAST DISCOURSE -->
-  <section class="py-24 bg-[#1C0B00]">
-    <Container size="default">
-      <SectionHeading
-        eyebrow="FEATURED DISCOURSE"
-        title="STUDIO CONVERSATION 01"
-        subtitle="Visual Storytelling & Cinema Production in Somaliland."
-      />
+  <section class="relative py-24 bg-[#1C0B00] overflow-hidden">
+    <span class="section-watermark">01</span>
+
+    <Container size="default" class="relative z-10">
+      <div class="reveal-up">
+        <SectionHeading
+          eyebrow="FEATURED DISCOURSE"
+          title="STUDIO CONVERSATION 01"
+          subtitle="Visual Storytelling & Cinema Production in Somaliland."
+        />
+      </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-12">
-        <div class="lg:col-span-8">
-          <ImageFrame
-            src={mediaData[0].poster}
-            alt={mediaData[0].title}
-            aspectRatio="16-9"
-            overlay={true}
-            caption="Hir Media Studio Video Discourse"
-          />
+        <div class="lg:col-span-8 reveal-scale stagger-1">
+          {mediaData[0].youtubeUrl ? (
+            <a
+              href={mediaData[0].youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch Hir Media Studio Conversation 01 on YouTube"
+              class="group relative block overflow-hidden rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
+            >
+              <div class="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                <ImageFrame
+                  src={mediaData[0].poster}
+                  alt={mediaData[0].title}
+                  aspectRatio="16-9"
+                  overlay={true}
+                  caption="Hir Media Studio Video Discourse"
+                  class="shadow-2xl"
+                />
+              </div>
+
+              <!-- Cinematic Dark Overlay & Centered Play Icon -->
+              <div
+                class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#120700]/30 group-hover:bg-[#120700]/55 transition-all duration-500 backdrop-blur-[1px] group-hover:backdrop-blur-none"
+              >
+                <div
+                  class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#120700]/80 border border-[rgba(245,235,230,0.25)] text-[#F5EBE6] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#AF4700] group-hover:border-[#AF4700] group-hover:text-white"
+                >
+                  <svg
+                    class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <span
+                  class="text-[10px] sm:text-xs font-mono font-semibold tracking-widest text-[#F5EBE6] uppercase bg-[#120700]/80 px-3.5 py-1 rounded-full border border-[rgba(245,235,230,0.2)] opacity-85 group-hover:opacity-100 group-hover:border-[#AF4700]/60 group-hover:bg-[#AF4700]/20 transition-all duration-500"
+                >
+                  WATCH ON YOUTUBE
+                </span>
+              </div>
+            </a>
+          ) : (
+            <ImageFrame
+              src={mediaData[0].poster}
+              alt={mediaData[0].title}
+              aspectRatio="16-9"
+              overlay={true}
+              caption="Hir Media Studio Video Discourse"
+              class="shadow-2xl"
+            />
+          )}
         </div>
 
-        <div class="lg:col-span-4 p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4">
+        <div class="lg:col-span-4 p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col gap-4 reveal-up stagger-2 hover:border-[#AF4700]/40 transition-colors">
           <span class="text-eyebrow text-[#AF4700]">{mediaData[0].category}</span>
           <h2 class="text-display-medium text-2xl text-[#F5EBE6]">{mediaData[0].title}</h2>
           <p class="text-body-small text-[#B8A399] leading-relaxed">{mediaData[0].summary}</p>
@@ -56,46 +110,125 @@ import { primaryCTA } from '../data/navigation';
     </Container>
   </section>
 
+  <SectionBridge number="02" label="DISCOURSE ARCHIVE" />
+
   <!-- MEDIA DISCOURSE LIST -->
-  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
-      <SectionHeading
-        eyebrow="MORE CONVERSATIONS"
-        title="DISCOURSE ARCHIVE"
-        subtitle="Curated media conversations and technical production dialogues."
-      />
+  <section class="relative py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <span class="section-watermark">02</span>
+
+    <Container size="default" class="relative z-10">
+      <div class="reveal-up">
+        <SectionHeading
+          eyebrow="MORE CONVERSATIONS"
+          title="DISCOURSE ARCHIVE"
+          subtitle="Curated media conversations and technical production dialogues."
+        />
+      </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
         {
-          mediaData.slice(1).map((item) => (
-            <div class="card-editorial group">
-              <ImageFrame
-                src={item.poster}
-                alt={item.title}
-                aspectRatio="16-9"
-                overlay={true}
-              />
-              <div class="card-content">
-                <span class="text-eyebrow text-[#AF4700]">{item.category}</span>
-                <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1">{item.title}</h3>
-                <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{item.summary}</p>
+          mediaData.slice(1).map((item, idx) => {
+            const linkUrl = item.externalUrl || item.youtubeUrl;
+            const isFacebook = linkUrl?.includes('facebook.com');
+
+            return (
+              <div class={`card-editorial group reveal-scale stagger-${(idx % 3) + 1}`}>
+                {linkUrl ? (
+                  <a
+                    href={linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch ${item.title} on ${isFacebook ? 'Facebook' : 'YouTube'}`}
+                    class="relative block overflow-hidden rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#120700]"
+                  >
+                    <div class="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      <ImageFrame
+                        src={item.poster}
+                        alt={item.title}
+                        aspectRatio="16-9"
+                        overlay={true}
+                      />
+                    </div>
+
+                    <!-- Cinematic Dark Overlay & Centered Icon -->
+                    <div
+                      class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2.5 bg-[#120700]/30 group-hover:bg-[#120700]/55 transition-all duration-500 backdrop-blur-[1px] group-hover:backdrop-blur-none"
+                    >
+                      <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#120700]/80 border border-[rgba(245,235,230,0.25)] text-[#F5EBE6] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#AF4700] group-hover:border-[#AF4700] group-hover:text-white"
+                      >
+                        {isFacebook ? (
+                          <svg
+                            class="w-5 h-5 sm:w-6 sm:h-6"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                          </svg>
+                        ) : (
+                          <svg
+                            class="w-5 h-5 sm:w-6 sm:h-6 translate-x-0.5"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        )}
+                      </div>
+                      <span
+                        class="text-[10px] font-mono font-semibold tracking-widest text-[#F5EBE6] uppercase bg-[#120700]/80 px-3 py-1 rounded-full border border-[rgba(245,235,230,0.2)] opacity-85 group-hover:opacity-100 group-hover:border-[#AF4700]/60 group-hover:bg-[#AF4700]/20 transition-all duration-500"
+                      >
+                        {isFacebook ? 'WATCH ON FACEBOOK' : 'WATCH ON YOUTUBE'}
+                      </span>
+                    </div>
+                  </a>
+                ) : (
+                  <ImageFrame
+                    src={item.poster}
+                    alt={item.title}
+                    aspectRatio="16-9"
+                    overlay={true}
+                  />
+                )}
+                <div class="card-content">
+                  <span class="text-eyebrow text-[#AF4700]">{item.category}</span>
+                  {linkUrl ? (
+                    <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1 transition-colors group-hover:text-[#AF4700]">
+                      <a
+                        href={linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="focus:outline-none focus-visible:ring-1 focus-visible:ring-[#AF4700]"
+                      >
+                        {item.title}
+                      </a>
+                    </h3>
+                  ) : (
+                    <h3 class="text-display-medium text-xl text-[#F5EBE6] mt-1 transition-colors group-hover:text-[#AF4700]">{item.title}</h3>
+                  )}
+                  <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{item.summary}</p>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         }
       </div>
     </Container>
   </section>
 
   <!-- CLOSING CTA -->
-  <section class="py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)] text-center">
+  <section class="relative py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)] text-center overflow-hidden">
     <Container size="default">
       <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <h2 class="text-display-large text-4xl text-[#F5EBE6]">DISCUSS MEDIA PRODUCTION</h2>
-        <p class="text-body text-[#B8A399]">Collaborate with Hir Media for studio podcast production, audio recording, and video media.</p>
-        <Button href={primaryCTA.href} variant="primary" size="lg">
-          {primaryCTA.label}
-        </Button>
+        <h2 class="text-display-large text-4xl text-[#F5EBE6] reveal-up stagger-1">DISCUSS MEDIA PRODUCTION</h2>
+        <p class="text-body text-[#B8A399] reveal-up stagger-2">Collaborate with Hir Media for studio podcast production, audio recording, and video media.</p>
+        <div class="reveal-up stagger-3">
+          <Button href={primaryCTA.href} variant="primary" size="lg">
+            {primaryCTA.label}
+          </Button>
+        </div>
       </div>
     </Container>
   </section>

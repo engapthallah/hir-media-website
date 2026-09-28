@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
@@ -9,12 +10,12 @@ export default {
           hover: '#D96208',
         },
         surface: {
-          dark: '#2E1300',
-          card: '#1C0B00',
+          dark: 'var(--color-surface-dark)',
+          card: 'var(--color-surface-card)',
         },
-        bgDark: '#120700',
-        sand: '#F5EBE6',
-        taupe: '#B8A399',
+        bgDark: 'var(--color-bg-dark)',
+        sand: 'var(--color-text-light)',
+        taupe: 'var(--color-text-muted)',
       },
       fontFamily: {
         display: ['Bebas Neue', 'Impact', 'sans-serif'],

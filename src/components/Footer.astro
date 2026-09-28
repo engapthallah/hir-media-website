@@ -54,11 +54,15 @@ const currentYear = new Date().getFullYear();
         </li>
         <li class="footer-info-item">
           <span class="info-label">Email:</span>
-          <span class="info-value text-verification">{siteConfig.contact.email}</span>
+          <a href={`mailto:${siteConfig.contact.email}`} class="info-value hover:text-[#AF4700] transition-colors font-medium">
+            {siteConfig.contact.email}
+          </a>
         </li>
         <li class="footer-info-item">
           <span class="info-label">Phone:</span>
-          <span class="info-value text-verification">{siteConfig.contact.phone}</span>
+          <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} class="info-value hover:text-[#AF4700] transition-colors font-medium">
+            {siteConfig.contact.phone}
+          </a>
         </li>
       </ul>
     </div>

@@ -5,7 +5,7 @@ import SectionHeading from '../../components/ui/SectionHeading.astro';
 import SectionLabel from '../../components/ui/SectionLabel.astro';
 import ImageFrame from '../../components/ui/ImageFrame.astro';
 import Button from '../../components/ui/Button.astro';
-import Divider from '../../components/ui/Divider.astro';
+import SectionBridge from '../../components/ui/SectionBridge.astro';
 import { eventsData, type EventStory } from '../../data/events';
 import { siteConfig } from '../../data/siteConfig';
 import { primaryCTA } from '../../data/navigation';
@@ -29,49 +29,58 @@ const { event } = Astro.props;
   description={`${event.title} case study — ${event.summary}`}
 >
   <!-- 01 — COVER HERO HEADER -->
-  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
+  <section class="relative py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <Container size="default" class="relative z-10">
       <div class="max-w-4xl flex flex-col gap-6">
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4 reveal-fade">
           <SectionLabel text={event.label} />
           <span class="text-caption text-taupe font-mono uppercase">&bull; {event.location}</span>
         </div>
-        <h1 class="text-display-large text-[#F5EBE6]">{event.title}</h1>
-        <p class="text-body-large text-[#B8A399] leading-relaxed max-w-2xl">{event.summary}</p>
+        <h1 class="text-display-large text-[#F5EBE6] reveal-up stagger-1">{event.title}</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed max-w-2xl reveal-up stagger-2">{event.summary}</p>
       </div>
     </Container>
   </section>
 
   <!-- 02 — COVER IMAGE -->
-  <section class="py-12 bg-[#1C0B00]">
+  <section class="relative py-12 bg-[#1C0B00] overflow-hidden">
     <Container size="default">
-      <ImageFrame
-        src={event.coverImage}
-        alt={event.title}
-        aspectRatio="16-9"
-        overlay={true}
-        caption={`${event.label} — Primary Stage Production & Coverage`}
-      />
+      <div class="reveal-scale">
+        <ImageFrame
+          src={event.coverImage}
+          alt={event.title}
+          aspectRatio="16-9"
+          overlay={true}
+          caption={`${event.label} — Primary Stage Production & Coverage`}
+          class="shadow-2xl"
+        />
+      </div>
     </Container>
   </section>
 
+  <SectionBridge number="01" label="CASE STUDY OVERVIEW" />
+
   <!-- 03 — PRODUCTION CONTEXT & INTRODUCTION -->
-  <section class="py-16 bg-[#120700] border-t border-[rgba(245,235,230,0.08)]">
-    <Container size="narrow">
+  <section class="relative py-16 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <span class="section-watermark">01</span>
+
+    <Container size="narrow" class="relative z-10">
       <div class="flex flex-col gap-6">
-        <SectionLabel text="PRODUCTION CONTEXT" />
-        <h2 class="text-display-medium text-3xl text-[#F5EBE6]">CASE STUDY OVERVIEW</h2>
-        <p class="text-body-large text-[#B8A399] leading-relaxed">
+        <div class="reveal-fade">
+          <SectionLabel text="PRODUCTION CONTEXT" />
+        </div>
+        <h2 class="text-display-medium text-3xl text-[#F5EBE6] reveal-up stagger-1">CASE STUDY OVERVIEW</h2>
+        <p class="text-body-large text-[#B8A399] leading-relaxed reveal-up stagger-2">
           {event.context}
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-6 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] mt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-6 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] mt-4 reveal-up stagger-3">
           <div>
-            <span class="text-caption text-taupe uppercase block">Production Category</span>
+            <span class="text-caption text-taupe uppercase block font-mono text-[10px]">Production Category</span>
             <span class="text-body font-bold text-[#F5EBE6]">{event.category}</span>
           </div>
           <div>
-            <span class="text-caption text-taupe uppercase block">Location</span>
+            <span class="text-caption text-taupe uppercase block font-mono text-[10px]">Location</span>
             <span class="text-body font-bold text-[#F5EBE6]">{event.location}</span>
           </div>
         </div>
@@ -79,25 +88,34 @@ const { event } = Astro.props;
     </Container>
   </section>
 
+  <SectionBridge number="02" label="VISUAL DOCUMENTATION" />
+
   <!-- 04 — VISUAL GALLERY MATRIX -->
-  <section class="py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
-      <SectionHeading
-        eyebrow="PRODUCTION DOCUMENTATION"
-        title="VISUAL GALLERY"
-        subtitle="Stage stills and coverage captured during this production assignment."
-      />
+  <section class="relative py-24 bg-[#1C0B00] border-t border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <span class="section-watermark">02</span>
+
+    <Container size="default" class="relative z-10">
+      <div class="reveal-up">
+        <SectionHeading
+          eyebrow="PRODUCTION DOCUMENTATION"
+          title="VISUAL GALLERY"
+          subtitle="Stage stills and coverage captured during this production assignment."
+        />
+      </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
         {
           event.gallery.map((imgSrc, idx) => (
-            <ImageFrame
-              src={imgSrc}
-              alt={`${event.label} Still ${idx + 1}`}
-              aspectRatio="4-3"
-              overlay={true}
-              caption={`${event.label} — Visual Still ${idx + 1}`}
-            />
+            <div class={`reveal-scale stagger-${(idx % 2) + 1}`}>
+              <ImageFrame
+                src={imgSrc}
+                alt={`${event.label} Still ${idx + 1}`}
+                aspectRatio="4-3"
+                overlay={true}
+                caption={`${event.label} — Visual Still ${idx + 1}`}
+                class="shadow-xl"
+              />
+            </div>
           ))
         }
       </div>
@@ -105,12 +123,12 @@ const { event } = Astro.props;
   </section>
 
   <!-- 05 — CLOSING CTA -->
-  <section class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center">
+  <section class="relative py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center overflow-hidden">
     <Container size="default">
       <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <h2 class="text-display-large text-4xl text-[#F5EBE6]">NEED STAGE & EVENT COVERAGE?</h2>
-        <p class="text-body text-[#B8A399]">Discuss multi-camera broadcasting and stage lighting for your upcoming event.</p>
-        <div class="flex flex-wrap justify-center gap-4">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6] reveal-up stagger-1">NEED STAGE & EVENT COVERAGE?</h2>
+        <p class="text-body text-[#B8A399] reveal-up stagger-2">Discuss multi-camera broadcasting and stage lighting for your upcoming event.</p>
+        <div class="flex flex-wrap justify-center gap-4 reveal-up stagger-3">
           <Button href={primaryCTA.href} variant="primary" size="lg">
             {primaryCTA.label}
           </Button>

@@ -1,0 +1,60 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  number?: string;
+  label?: string;
+  class?: string;
+  showLine?: boolean;
+}
+
+const {
+  number,
+  label,
+  class: className = '',
+  showLine = true,
+} = Astro.props;
+---
+
+<div class={`relative py-8 md:py-12 overflow-hidden select-none pointer-events-none ${className}`}>
+  <Container size="default">
+    <div class="flex flex-col items-center justify-center relative">
+      
+      <!-- Top Center Micro-Tick -->
+      <div class="w-[1px] h-6 bg-[#AF4700]/40 reveal-up"></div>
+
+      <!-- Center Editorial Bridge Info -->
+      {
+        (number || label) && (
+          <div class="flex items-center gap-4 py-3 reveal-fade">
+            {number && (
+              <span class="font-mono text-[10px] md:text-xs tracking-[0.25em] text-[#AF4700] uppercase font-bold">
+                [{number}]
+              </span>
+            )}
+            {number && label && (
+              <span class="w-1.5 h-1.5 rounded-full bg-[#AF4700]/50 inline-block"></span>
+            )}
+            {label && (
+              <span class="font-body text-[10px] md:text-xs tracking-[0.3em] text-[#B8A399] uppercase font-medium">
+                {label}
+              </span>
+            )}
+          </div>
+        )
+      }
+
+      <!-- Horizontal Editorial Transition Line -->
+      {
+        showLine && (
+          <div class="w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-[rgba(245,235,230,0.15)] to-transparent relative my-1">
+            <div class="reveal-line h-full bg-gradient-to-r from-transparent via-[#AF4700] to-transparent mx-auto"></div>
+          </div>
+        )
+      }
+
+      <!-- Bottom Center Micro-Tick -->
+      <div class="w-[1px] h-6 bg-[#AF4700]/30 reveal-up stagger-1"></div>
+    </div>
+  </Container>
+</div>

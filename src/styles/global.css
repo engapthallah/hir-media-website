@@ -6,18 +6,29 @@
 /* 1. GOOGLE FONTS IMPORT (DISPLAY SWAP FOR ZERO CLS) */
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
-/* 2. DESIGN SYSTEM TOKENS (PROPOSED DIGITAL TOKENS) */
+/* 2. DESIGN SYSTEM TOKENS (DAY & NIGHT MODES) */
 :root {
-  /* Color Tokens */
+  /* DAY MODE TOKENS (Light / Editorial) */
   --color-primary: #AF4700;
   --color-primary-hover: #D96208;
-  --color-bg-dark: #120700;
-  --color-surface-dark: #2E1300;
-  --color-surface-card: #1C0B00;
-  --color-text-light: #F5EBE6;
-  --color-text-muted: #B8A399;
-  --color-border: rgba(245, 235, 230, 0.12);
+  --color-bg-dark: #FAF6F3;        /* Warm editorial off-white background */
+  --color-surface-dark: #F2EAE4;   /* Warm secondary cream surface */
+  --color-surface-card: #FFFFFF;   /* Clean elevated white card surface */
+  --color-text-light: #120700;     /* Deep espresso main text */
+  --color-text-muted: #5C4D44;     /* Muted warm charcoal text */
+  --color-border: rgba(18, 7, 0, 0.12); /* Subtle warm dark border */
   --color-focus: #AF4700;
+
+  --shadow-card: 0 4px 20px -2px rgba(18, 7, 0, 0.06);
+  --header-bg-scrolled: rgba(250, 246, 243, 0.92);
+  --header-border-scrolled: rgba(18, 7, 0, 0.08);
+  --mega-bg: rgba(250, 246, 243, 0.96);
+  --mega-border: rgba(18, 7, 0, 0.1);
+  --mega-card-bg: rgba(242, 234, 228, 0.7);
+  --mega-card-hover: rgba(242, 234, 228, 1);
+  --hero-overlay-from: rgba(250, 246, 243, 0.95);
+  --hero-overlay-via: rgba(250, 246, 243, 0.75);
+  --hero-overlay-to: rgba(250, 246, 243, 0.3);
 
   /* Typography Stacks */
   --font-display: 'Bebas Neue', 'Impact', 'Trebuchet MS', sans-serif;
@@ -45,6 +56,31 @@
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-theme: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark {
+  /* NIGHT MODE TOKENS (Dark / Cinematic) */
+  --color-primary: #AF4700;
+  --color-primary-hover: #D96208;
+  --color-bg-dark: #120700;        /* Deep espresso background */
+  --color-surface-dark: #2E1300;   /* Mahogany secondary surface */
+  --color-surface-card: #1C0B00;   /* Dark card surface */
+  --color-text-light: #F5EBE6;     /* Warm light text */
+  --color-text-muted: #B8A399;     /* Taupe muted text */
+  --color-border: rgba(245, 235, 230, 0.12); /* Subtle light border */
+  --color-focus: #AF4700;
+
+  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  --header-bg-scrolled: rgba(18, 7, 0, 0.88);
+  --header-border-scrolled: rgba(245, 235, 230, 0.08);
+  --mega-bg: rgba(18, 7, 0, 0.94);
+  --mega-border: rgba(245, 235, 230, 0.1);
+  --mega-card-bg: rgba(46, 19, 0, 0.3);
+  --mega-card-hover: rgba(46, 19, 0, 0.8);
+  --hero-overlay-from: rgba(18, 7, 0, 0.95);
+  --hero-overlay-via: rgba(18, 7, 0, 0.8);
+  --hero-overlay-to: rgba(18, 7, 0, 0.4);
 }
 
 /* 3. BASE CSS RESETS */
@@ -63,6 +99,7 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-theme), color var(--transition-theme);
 }
 
 body {
@@ -73,6 +110,7 @@ body {
   color: var(--color-text-light);
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color var(--transition-theme), color var(--transition-theme);
 }
 
 /* 4. TYPOGRAPHY HIERARCHY SCALE */
@@ -245,7 +283,7 @@ h4, .h4 {
   flex-grow: 1;
 }
 
-/* 8. ANIMATION UTILITIES */
+/* 8. ANIMATION UTILITIES & SCROLL REVEAL SYSTEM */
 @keyframes pulse-dot {
   0% {
     transform: scale(0.95);
@@ -265,6 +303,89 @@ h4, .h4 {
   animation: pulse-dot 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
 }
 
+/* Base Scroll Reveal Classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96) translateY(20px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-line {
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: width;
+}
+
+.reveal.is-revealed,
+.reveal-up.is-revealed,
+.reveal-fade.is-revealed,
+.reveal-scale.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-line.is-revealed {
+  width: 100%;
+}
+
+/* Stagger Delays */
+.stagger-1 { transition-delay: 80ms; }
+.stagger-2 { transition-delay: 160ms; }
+.stagger-3 { transition-delay: 240ms; }
+.stagger-4 { transition-delay: 320ms; }
+.stagger-5 { transition-delay: 400ms; }
+.stagger-6 { transition-delay: 480ms; }
+
+/* Large Low-Opacity Watermark Details */
+.section-watermark {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 16vw, 14rem);
+  line-height: 0.8;
+  letter-spacing: 0.05em;
+  color: var(--color-text-light);
+  opacity: 0.035;
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+  top: 0.5rem;
+  right: 1.5rem;
+  z-index: 0;
+}
+
+html:not(.dark) .section-watermark {
+  opacity: 0.045;
+}
+
+/* Image Scale Micro-Interactions */
+.image-cinematic-zoom {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .image-cinematic-zoom,
+.image-cinematic-zoom:hover {
+  transform: scale(1.035);
+}
+
 /* 9. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -276,7 +397,22 @@ h4, .h4 {
     scroll-behavior: auto !important;
   }
 
-  .card-editorial:hover {
+  .reveal,
+  .reveal-up,
+  .reveal-fade,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reveal-line {
+    width: 100% !important;
+    transition: none !important;
+  }
+
+  .card-editorial:hover,
+  .image-cinematic-zoom {
     transform: none !important;
   }
 
@@ -284,3 +420,46 @@ h4, .h4 {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   10. DAY / NIGHT THEME UTILITY OVERRIDES
+   ========================================================================== */
+
+/* Dynamic theme behavior for hardcoded color utility classes */
+html:not(.dark) .bg-\[\#120700\] {
+  background-color: var(--color-bg-dark) !important;
+}
+html:not(.dark) .bg-\[\#1C0B00\] {
+  background-color: var(--color-surface-card) !important;
+}
+html:not(.dark) .bg-\[\#2E1300\] {
+  background-color: var(--color-surface-dark) !important;
+}
+
+html:not(.dark) .text-\[\#F5EBE6\] {
+  color: var(--color-text-light) !important;
+}
+html:not(.dark) .text-\[\#B8A399\] {
+  color: var(--color-text-muted) !important;
+}
+
+html:not(.dark) .border-\[rgba\(245\2c 235\2c 230\2c 0\.08\)\] {
+  border-color: var(--color-border) !important;
+}
+html:not(.dark) .border-\[rgba\(245\2c 235\2c 230\2c 0\.12\)\] {
+  border-color: var(--color-border) !important;
+}
+html:not(.dark) .border-\[rgba\(245\2c 235\2c 230\2c 0\.15\)\] {
+  border-color: var(--color-border) !important;
+}
+html:not(.dark) .border-\[rgba\(245\2c 235\2c 230\2c 0\.2\)\] {
+  border-color: var(--color-border) !important;
+}
+
+/* Subtle card depth refinement for Light Mode */
+html:not(.dark) .card-editorial,
+html:not(.dark) [class*="rounded-md"][class*="bg-[#2E1300]"],
+html:not(.dark) [class*="rounded-md"][class*="bg-[#1C0B00]"] {
+  box-shadow: var(--shadow-card);
+}
+

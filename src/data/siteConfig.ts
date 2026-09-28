@@ -28,10 +28,10 @@ export const siteConfig: SiteConfig = {
     alt: 'Hir Media Logo',
   },
   contact: {
-    email: '[NEEDS VERIFICATION]',
-    phone: '[NEEDS VERIFICATION]',
-    emailVerified: false,
-    phoneVerified: false,
+    email: 'hirmediaproduction@gmail.com',
+    phone: '+252 63 6427979',
+    emailVerified: true,
+    phoneVerified: true,
   },
   verifiedClients: [
     'Somaliland Government',

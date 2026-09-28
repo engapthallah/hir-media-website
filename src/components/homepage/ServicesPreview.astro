@@ -37,26 +37,32 @@ const servicePillars = [
 ];
 ---
 
-<section class="py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
-    <SectionHeading
-      eyebrow="PRODUCTION PILLARS"
-      title="CORE SERVICES & CAPABILITIES"
-      subtitle="Full-suite creative media, technical stage engineering, and visual storytelling."
-    />
+<section class="relative py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle Editorial Watermark Number -->
+  <span class="section-watermark">02</span>
+
+  <Container size="default" class="relative z-10">
+    <div class="reveal-up">
+      <SectionHeading
+        eyebrow="PRODUCTION PILLARS"
+        title="CORE SERVICES & CAPABILITIES"
+        subtitle="Full-suite creative media, technical stage engineering, and visual storytelling."
+      />
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
       {
-        servicePillars.map((service) => (
-          <div class="p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col justify-between gap-6 transition-all hover:border-[rgba(245,235,230,0.25)]">
+        servicePillars.map((service, idx) => (
+          <div class={`p-8 rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] flex flex-col justify-between gap-6 transition-all hover:border-[rgba(245,235,230,0.25)] hover:-translate-y-1 reveal-up stagger-${(idx % 3) + 1}`}>
             <div class="flex flex-col gap-4">
               <span class="text-eyebrow text-[#AF4700]">{service.number} / SERVICE</span>
               <h3 class="text-display-medium text-2xl text-[#F5EBE6]">{service.title}</h3>
               <p class="text-body-small text-[#B8A399] leading-relaxed">{service.description}</p>
             </div>
             <div class="pt-4 border-t border-[rgba(245,235,230,0.08)]">
-              <a href={service.link} class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2">
-                Explore Pillar &rarr;
+              <a href={service.link} class="text-xs font-body font-bold text-[#F5EBE6] uppercase tracking-wider hover:text-[#AF4700] transition-colors inline-flex items-center gap-2 group">
+                <span>Explore Pillar</span>
+                <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
               </a>
             </div>
           </div>
@@ -64,7 +70,7 @@ const servicePillars = [
       }
     </div>
 
-    <div class="mt-12 text-center">
+    <div class="mt-12 text-center reveal-fade">
       <Button href="/services" variant="primary" size="lg">
         View All Production Services
       </Button>

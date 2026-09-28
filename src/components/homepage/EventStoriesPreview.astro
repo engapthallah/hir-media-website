@@ -8,18 +8,23 @@ import { eventsData } from '../../data/events';
 const featuredEvents = eventsData.slice(0, 3);
 ---
 
-<section class="py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
-    <SectionHeading
-      eyebrow="STAGE & EVENT PRODUCTION"
-      title="FLAGSHIP EVENT STORIES"
-      subtitle="Multi-camera stage engineering, live broadcasting, and conference coverage."
-    />
+<section class="relative py-24 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle Editorial Watermark Number -->
+  <span class="section-watermark">04</span>
+
+  <Container size="default" class="relative z-10">
+    <div class="reveal-up">
+      <SectionHeading
+        eyebrow="STAGE & EVENT PRODUCTION"
+        title="FLAGSHIP EVENT STORIES"
+        subtitle="Multi-camera stage engineering, live broadcasting, and conference coverage."
+      />
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
       {
-        featuredEvents.map((event) => (
-          <div class="card-editorial group flex flex-col">
+        featuredEvents.map((event, idx) => (
+          <div class={`card-editorial group flex flex-col reveal-up stagger-${(idx % 3) + 1}`}>
             <ImageFrame
               src={event.coverImage}
               alt={event.label}
@@ -32,7 +37,7 @@ const featuredEvents = eventsData.slice(0, 3);
                   <span class="text-eyebrow text-[#AF4700]">{event.label}</span>
                   <span class="text-caption text-[#B8A399] font-mono">{event.location}</span>
                 </div>
-                <h3 class="text-display-medium text-xl text-[#F5EBE6]">{event.title}</h3>
+                <h3 class="text-display-medium text-xl text-[#F5EBE6] transition-colors group-hover:text-[#AF4700]">{event.title}</h3>
                 <p class="text-body-small text-[#B8A399] leading-relaxed mt-2">{event.summary}</p>
               </div>
 
@@ -47,7 +52,7 @@ const featuredEvents = eventsData.slice(0, 3);
       }
     </div>
 
-    <div class="mt-14 text-center">
+    <div class="mt-14 text-center reveal-fade">
       <Button href="/events" variant="primary" size="lg">
         View All Event Stories
       </Button>

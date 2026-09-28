@@ -10,16 +10,18 @@ import { siteConfig } from '../data/siteConfig';
   title={`404 - Page Not Found | ${siteConfig.name}`}
   description="The requested page could not be found."
 >
-  <section class="py-32 bg-[#120700] min-h-[70vh] flex items-center justify-center text-center">
+  <section class="py-32 bg-[#120700] min-h-[70vh] flex items-center justify-center text-center overflow-hidden">
     <Container size="narrow">
       <div class="flex flex-col items-center gap-6 max-w-xl mx-auto">
-        <SectionLabel text="404 ERROR" />
-        <h1 class="text-display-xl text-6xl md:text-8xl text-[#AF4700]">404</h1>
-        <h2 class="text-display-medium text-3xl text-[#F5EBE6]">PAGE NOT FOUND</h2>
-        <p class="text-body text-[#B8A399] leading-relaxed">
+        <div class="reveal-fade">
+          <SectionLabel text="404 ERROR" />
+        </div>
+        <h1 class="text-display-xl text-6xl md:text-8xl text-[#AF4700] reveal-scale stagger-1">404</h1>
+        <h2 class="text-display-medium text-3xl text-[#F5EBE6] reveal-up stagger-2">PAGE NOT FOUND</h2>
+        <p class="text-body text-[#B8A399] leading-relaxed reveal-up stagger-3">
           The visual narrative or route you are searching for does not exist or has been relocated.
         </p>
-        <div class="pt-4">
+        <div class="pt-4 reveal-up stagger-4">
           <Button href="/" variant="primary" size="lg">
             Return to Home
           </Button>

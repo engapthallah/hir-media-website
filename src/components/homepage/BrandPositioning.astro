@@ -6,40 +6,46 @@ import Button from "../ui/Button.astro";
 import { siteConfig } from "../../data/siteConfig";
 ---
 
-<section class="py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)]">
-  <Container size="default">
+<section class="relative py-24 bg-[#1C0B00] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+  <!-- Subtle Editorial Watermark Number -->
+  <span class="section-watermark">01</span>
+
+  <Container size="default" class="relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-6 flex flex-col gap-6">
-        <SectionLabel text="BRAND POSITIONING" />
-        <h2 class="text-display-large text-[#F5EBE6]">
+        <div class="reveal-fade">
+          <SectionLabel text="BRAND POSITIONING" />
+        </div>
+        <h2 class="text-display-large text-[#F5EBE6] reveal-up stagger-1">
           THE DIGITAL CINEMATIC EXHIBITION
         </h2>
-        <p class="text-body text-[#B8A399] leading-relaxed">
+        <p class="text-body text-[#B8A399] leading-relaxed reveal-up stagger-2">
           Established in {siteConfig.foundingYear} in {siteConfig.location}, Hir
           Media has developed into a premier creative media agency. We bridge
           technical precision and cinematic artistry across documentary film,
           event coverage, and institutional communication.
         </p>
-        <p class="text-body text-[#B8A399] leading-relaxed">
+        <p class="text-body text-[#B8A399] leading-relaxed reveal-up stagger-3">
           Our team provides full-suite visual storytelling for international
           development organizations, governmental bodies, and corporate
           institutions seeking compelling visual content with cultural
           authenticity.
         </p>
-        <div class="pt-2">
+        <div class="pt-2 reveal-up stagger-4">
           <Button href="/about" variant="secondary" size="md">
             Learn More About Hir Media
           </Button>
         </div>
       </div>
 
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-6 reveal-scale stagger-2">
         <ImageFrame
           src="/assets/images/1 home.webp"
           alt="Hir Media Technical Production Team"
           aspectRatio="4-3"
           overlay={true}
           caption="Technical Broadcast & Stage Production Engineering"
+          class="shadow-2xl"
         />
       </div>
     </div>

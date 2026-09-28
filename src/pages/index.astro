@@ -8,6 +8,8 @@ import EventStoriesPreview from '../components/homepage/EventStoriesPreview.astr
 import MediaPreview from '../components/homepage/MediaPreview.astro';
 import CredibilityBanner from '../components/homepage/CredibilityBanner.astro';
 import FinalCTA from '../components/homepage/FinalCTA.astro';
+import SectionBridge from '../components/ui/SectionBridge.astro';
+import ScrollObserver from '../components/ui/ScrollObserver.astro';
 import { siteConfig } from '../data/siteConfig';
 ---
 
@@ -16,11 +18,18 @@ import { siteConfig } from '../data/siteConfig';
   description={siteConfig.description}
 >
   <Hero />
+  <SectionBridge number="01" label="THE DIGITAL CINEMATIC EXHIBITION" />
   <BrandPositioning />
+  <SectionBridge number="02" label="PRODUCTION PILLARS" />
   <ServicesPreview />
+  <SectionBridge number="03" label="SELECTED PORTFOLIO" />
   <FeaturedWork />
+  <SectionBridge number="04" label="STAGE & EVENT PRODUCTION" />
   <EventStoriesPreview />
+  <SectionBridge number="05" label="STUDIO DISCOURSE" />
   <MediaPreview />
+  <SectionBridge number="06" label="INSTITUTIONAL TRUST" />
   <CredibilityBanner />
   <FinalCTA />
+  <ScrollObserver />
 </BaseLayout>

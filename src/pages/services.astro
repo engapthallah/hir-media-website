@@ -5,7 +5,7 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
 import SectionLabel from "../components/ui/SectionLabel.astro";
 import ImageFrame from "../components/ui/ImageFrame.astro";
 import Button from "../components/ui/Button.astro";
-import Divider from "../components/ui/Divider.astro";
+import SectionBridge from "../components/ui/SectionBridge.astro";
 import { siteConfig } from "../data/siteConfig";
 import { primaryCTA } from "../data/navigation";
 
@@ -65,6 +65,7 @@ const servicesDetailed = [
       "Broadcast Engineering",
     ],
     image: "/assets/images/6.webp",
+    youtubeUrl: "https://www.youtube.com/watch?v=1COEM-eJTVk&t=8s",
   },
   {
     number: "05",
@@ -88,12 +89,14 @@ const servicesDetailed = [
   description="Explore Hir Media's 5 core production pillars: Cinematography, Stage Production, Photography, Broadcast Livestreaming, and Strategic Brand Marketing."
 >
   <!-- HERO BANNER -->
-  <section class="py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)]">
-    <Container size="default">
+  <section class="relative py-20 bg-[#120700] border-b border-[rgba(245,235,230,0.08)] overflow-hidden">
+    <Container size="default" class="relative z-10">
       <div class="max-w-3xl flex flex-col gap-6">
-        <SectionLabel text="OUR CAPABILITIES" />
-        <h1 class="text-display-xl text-[#F5EBE6]">PRODUCTION SERVICES</h1>
-        <p class="text-body-large text-[#B8A399] leading-relaxed">
+        <div class="reveal-fade">
+          <SectionLabel text="OUR CAPABILITIES" />
+        </div>
+        <h1 class="text-display-xl text-[#F5EBE6] reveal-up stagger-1">PRODUCTION SERVICES</h1>
+        <p class="text-body-large text-[#B8A399] leading-relaxed reveal-up stagger-2">
           Full-suite visual production, stage engineering, and digital
           communications delivered by our specialized team in Somaliland.
         </p>
@@ -102,52 +105,104 @@ const servicesDetailed = [
   </section>
 
   <!-- SERVICES DETAILED LIST -->
-  <section class="py-24 bg-[#1C0B00]">
-    <Container size="default">
-      <div class="flex flex-col gap-24">
+  <section class="relative py-24 bg-[#1C0B00] overflow-hidden">
+    <Container size="default" class="relative z-10">
+      <div class="flex flex-col gap-28">
         {
           servicesDetailed.map((service, index) => (
-            <div
-              class={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}
-            >
+            <div class="relative flex flex-col gap-8">
+              {index > 0 && (
+                <SectionBridge number={service.number} label={service.title.toUpperCase()} class="my-0 py-4" />
+              )}
+              
               <div
-                class={`lg:col-span-6 flex flex-col gap-6 ${index % 2 === 1 ? "lg:order-2" : "lg:order-1"}`}
+                class={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}
               >
-                <SectionLabel text={`${service.number} / SERVICE PILLAR`} />
-                <h2 class="text-display-large text-[#F5EBE6]">
-                  {service.title}
-                </h2>
-                <p class="text-body-large text-[#AF4700] font-semibold">
-                  {service.subtitle}
-                </p>
-                <p class="text-body text-[#B8A399] leading-relaxed">
-                  {service.description}
-                </p>
+                <!-- Watermark for individual pillar -->
+                <span class="section-watermark top-0 right-4">{service.number}</span>
 
-                <div class="pt-4 border-t border-[rgba(245,235,230,0.08)]">
-                  <span class="text-caption text-taupe block uppercase tracking-wider mb-3">
-                    Key Deliverables
-                  </span>
-                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-small text-[#F5EBE6]">
-                    {service.deliverables.map((item) => (
-                      <li class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#AF4700]" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                <div
+                  class={`lg:col-span-6 flex flex-col gap-6 relative z-10 ${index % 2 === 1 ? "lg:order-2" : "lg:order-1"}`}
+                >
+                  <div class="reveal-fade">
+                    <SectionLabel text={`${service.number} / SERVICE PILLAR`} />
+                  </div>
+                  <h2 class="text-display-large text-[#F5EBE6] reveal-up stagger-1">
+                    {service.title}
+                  </h2>
+                  <p class="text-body-large text-[#AF4700] font-semibold reveal-up stagger-2">
+                    {service.subtitle}
+                  </p>
+                  <p class="text-body text-[#B8A399] leading-relaxed reveal-up stagger-3">
+                    {service.description}
+                  </p>
+
+                  <div class="pt-4 border-t border-[rgba(245,235,230,0.08)] reveal-up stagger-4">
+                    <span class="text-caption text-taupe block uppercase tracking-wider mb-3 font-mono">
+                      Key Deliverables
+                    </span>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-small text-[#F5EBE6]">
+                      {service.deliverables.map((item, dIdx) => (
+                        <li class={`flex items-center gap-2 reveal-fade stagger-${dIdx + 1}`}>
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#AF4700]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
 
-              <div
-                class={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-1" : "lg:order-2"}`}
-              >
-                <ImageFrame
-                  src={service.image}
-                  alt={service.title}
-                  aspectRatio="16-9"
-                  overlay={true}
-                />
+                <div
+                  class={`lg:col-span-6 relative z-10 reveal-scale stagger-2 ${index % 2 === 1 ? "lg:order-1" : "lg:order-2"}`}
+                >
+                  {service.youtubeUrl ? (
+                    <a
+                      href={service.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Watch Hir Media's ${service.title} video on YouTube`}
+                      class="group relative block overflow-hidden rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
+                    >
+                      <ImageFrame
+                        src={service.image}
+                        alt={service.title}
+                        aspectRatio="16-9"
+                        overlay={true}
+                        class="shadow-2xl transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      
+                      <div
+                        class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#120700]/30 group-hover:bg-[#120700]/55 transition-all duration-500 backdrop-blur-[1px] group-hover:backdrop-blur-none"
+                      >
+                        <div
+                          class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#120700]/80 border border-[rgba(245,235,230,0.25)] text-[#F5EBE6] flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:bg-[#AF4700] group-hover:border-[#AF4700] group-hover:text-white"
+                        >
+                          <svg
+                            class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </div>
+                        <span
+                          class="text-[10px] sm:text-xs font-mono font-semibold tracking-widest text-[#F5EBE6] uppercase bg-[#120700]/80 px-3.5 py-1 rounded-full border border-[rgba(245,235,230,0.2)] opacity-85 group-hover:opacity-100 group-hover:border-[#AF4700]/60 group-hover:bg-[#AF4700]/20 transition-all duration-500"
+                        >
+                          WATCH ON YOUTUBE
+                        </span>
+                      </div>
+                    </a>
+                  ) : (
+                    <ImageFrame
+                      src={service.image}
+                      alt={service.title}
+                      aspectRatio="16-9"
+                      overlay={true}
+                      class="shadow-2xl hover:scale-[1.02] transition-transform duration-700"
+                    />
+                  )}
+                </div>
               </div>
             </div>
           ))
@@ -158,20 +213,22 @@ const servicesDetailed = [
 
   <!-- CLOSING CTA -->
   <section
-    class="py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center"
+    class="relative py-24 bg-[#120700] border-t border-[rgba(245,235,230,0.08)] text-center overflow-hidden"
   >
     <Container size="default">
       <div class="max-w-2xl mx-auto flex flex-col items-center gap-6">
-        <h2 class="text-display-large text-4xl text-[#F5EBE6]">
+        <h2 class="text-display-large text-4xl text-[#F5EBE6] reveal-up stagger-1">
           REQUIRE PRODUCTION SERVICES?
         </h2>
-        <p class="text-body text-[#B8A399]">
+        <p class="text-body text-[#B8A399] reveal-up stagger-2">
           Contact our team to discuss your project brief and technical
           requirements.
         </p>
-        <Button href={primaryCTA.href} variant="primary" size="lg">
-          {primaryCTA.label}
-        </Button>
+        <div class="reveal-up stagger-3">
+          <Button href={primaryCTA.href} variant="primary" size="lg">
+            {primaryCTA.label}
+          </Button>
+        </div>
       </div>
     </Container>
   </section>
