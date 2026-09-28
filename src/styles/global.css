@@ -463,3 +463,10 @@ html:not(.dark) [class*="rounded-md"][class*="bg-[#1C0B00]"] {
   box-shadow: var(--shadow-card);
 }
 
+/* Brand Logo contrast refinement for Light / Day Mode */
+html:not(.dark) .brand-logo-img,
+html:not(.dark) .footer-logo-img {
+  filter: brightness(0);
+}
+
+

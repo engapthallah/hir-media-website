@@ -2,7 +2,7 @@
 interface Props {
   src: string;
   alt: string;
-  aspectRatio?: '16-9' | '4-3' | '3-2' | '1-1' | '4-5' | '9-16';
+  aspectRatio?: '16-10' | '16-9' | '4-3' | '3-2' | '1-1' | '4-5' | '9-16';
   overlay?: boolean;
   caption?: string;
   class?: string;
@@ -15,7 +15,7 @@ interface Props {
 const {
   src,
   alt,
-  aspectRatio = '16-9',
+  aspectRatio = '16-10',
   overlay = false,
   caption,
   class: className = '',
@@ -41,6 +41,7 @@ if (src.includes('2 home')) {
 }
 
 const aspectClasses: Record<string, string> = {
+  '16-10': 'aspect-[16/10]',
   '16-9': 'aspect-[16/9]',
   '4-3': 'aspect-[4/3]',
   '3-2': 'aspect-[3/2]',

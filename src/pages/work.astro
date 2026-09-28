@@ -219,7 +219,7 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
         {
           projectsData.map((project, index) => (
             <article
-              class={`portfolio-item group flex flex-col reveal-scale stagger-${(index % 3) + 1}`}
+              class={`portfolio-item group flex flex-col h-full reveal-scale stagger-${(index % 3) + 1}`}
               data-category={project.category}
             >
 
@@ -230,7 +230,7 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Watch ${project.title} on YouTube`}
-                  class="relative block overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
+                  class="relative block w-full overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AF4700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C0B00]"
                 >
                   <div
                     class="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -238,7 +238,7 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
                     <ImageFrame
                       src={project.image}
                       alt={project.title}
-                      aspectRatio={project.aspect}
+                      aspectRatio="16-10"
                       overlay={true}
                     />
                   </div>
@@ -279,7 +279,7 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
                 </a>
               ) : (
                 <div
-                  class="relative overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)]"
+                  class="relative block w-full overflow-hidden rounded-md bg-[#2E1300] border border-[rgba(245,235,230,0.08)] transition-colors duration-300 group-hover:border-[rgba(245,235,230,0.22)]"
                 >
                   <div
                     class="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -287,7 +287,7 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
                     <ImageFrame
                       src={project.image}
                       alt={project.title}
-                      aspectRatio={project.aspect}
+                      aspectRatio="16-10"
                       overlay={true}
                     />
                   </div>
@@ -307,27 +307,29 @@ const categories = ['All', 'Film', 'Photography', 'Events', 'Branding'];
 
 
               <!-- Project info -->
-              <div class="pt-4 flex flex-col flex-grow">
+              <div class="pt-4 flex flex-col flex-grow justify-between">
 
-                <div
-                  class="flex items-center justify-between gap-4 mb-1.5"
-                >
-                  <span
-                    class="text-[11px] text-[#AF4700] font-body font-bold uppercase tracking-[0.18em]"
+                <div>
+                  <div
+                    class="flex items-center justify-between gap-4 mb-2"
                   >
-                    {project.category}
-                  </span>
+                    <span
+                      class="text-[11px] text-[#AF4700] font-body font-bold uppercase tracking-[0.18em]"
+                    >
+                      {project.category}
+                    </span>
 
-                  <span
-                    class="h-px flex-1 bg-[rgba(245,235,230,0.08)]"
-                  ></span>
+                    <span
+                      class="h-px flex-1 bg-[rgba(245,235,230,0.08)]"
+                    ></span>
+                  </div>
+
+                  <h3
+                    class="text-[#F5EBE6] font-display text-2xl md:text-3xl uppercase tracking-[-0.025em] transition-colors duration-300 group-hover:text-[#AF4700]"
+                  >
+                    {project.title}
+                  </h3>
                 </div>
-
-                <h3
-                  class="text-[#F5EBE6] font-display text-2xl md:text-3xl uppercase tracking-[-0.025em] transition-colors duration-300 group-hover:text-[#AF4700]"
-                >
-                  {project.title}
-                </h3>
 
                 <p
                   class="mt-2 text-[#B8A399] text-xs md:text-sm leading-relaxed"

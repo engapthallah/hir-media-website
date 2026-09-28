@@ -3,7 +3,7 @@ export interface ProjectItem {
   title: string;
   category: 'Film' | 'Photography' | 'Events' | 'Branding';
   image: string;
-  aspect: '16-9' | '4-3' | '3-2' | '1-1';
+  aspect: '16-10' | '16-9' | '4-3' | '3-2' | '1-1';
   summary: string;
   youtubeUrl?: string;
 }
@@ -14,7 +14,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Documentary Field Production',
     category: 'Film',
     image: '/assets/images/2 home.webp',
-    aspect: '16-9',
+    aspect: '16-10',
     summary: 'Cinematography and field documentation capturing local visual narratives across Somaliland.',
     youtubeUrl: 'https://www.youtube.com/watch?v=sAty_u4GCgs&list=PLIo6ncNeRZiuRwtT6SEh8I_Wd7YBeKIkx',
   },
@@ -23,7 +23,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Multi-Camera Stage Lighting',
     category: 'Events',
     image: '/assets/images/3 home.webp',
-    aspect: '4-3',
+    aspect: '16-10',
     summary: 'Full stage lighting design, audio recording, and live event camera engineering.',
   },
   {
@@ -31,7 +31,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Institutional Portraiture Stills',
     category: 'Photography',
     image: '/assets/images/4 home.webp',
-    aspect: '3-2',
+    aspect: '16-10',
     summary: 'High-resolution commercial photography, portraiture, and visual documentation.',
   },
 
@@ -40,7 +40,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Visual Identity & Graphic Design',
     category: 'Branding',
     image: '/assets/images/5 home.webp',
-    aspect: '1-1',
+    aspect: '16-10',
     summary: 'Strategic visual branding, campaign design, and digital communications.',
   },
   {
@@ -48,7 +48,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Corporate Launch & Expo Coverage',
     category: 'Events',
     image: '/assets/images/18.webp',
-    aspect: '4-3',
+    aspect: '16-10',
     summary: 'Stage setup, audio-visual engineering, and livestream coverage for institutional launches.',
   },
   {
@@ -56,7 +56,7 @@ export const projectsData: ProjectItem[] = [
     title: 'Cinema Lens & Field Rig Production',
     category: 'Events',
     image: '/assets/images/50.webp',
-    aspect: '16-9',
+    aspect: '16-10',
     summary: 'Anamorphic lens cinematography, camera movement, and post-production color grading.',
   },
 
